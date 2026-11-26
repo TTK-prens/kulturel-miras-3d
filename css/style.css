@@ -248,15 +248,67 @@ body.gezinti { background: #0d2a30; overflow: hidden; overscroll-behavior: none;
 .vr-dugme { position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); }
 .vr-dugme:hover { transform: translateX(-50%) translateY(-1px); }
 
+/* ---------- Telefon kontrolleri (oyunlardaki gibi): yön çubuğu, Koş, Menü ---------- */
 .joystick {
-  position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.5); background: rgba(13, 42, 48, 0.25); display: none;
-  left: 92px; top: calc(100vh - 150px);
+  --joy: 150px;
+  position: absolute; width: var(--joy); height: var(--joy); margin: calc(var(--joy) / -2) 0 0 calc(var(--joy) / -2);
+  left: calc(max(20px, env(safe-area-inset-left)) + 75px); top: calc(100% - max(24px, env(safe-area-inset-bottom)) - 75px);
+  border-radius: 50%; display: none; opacity: .72;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.10) 0 34%, transparent 35%),
+    radial-gradient(circle at 50% 35%, rgba(58, 163, 160, 0.30), rgba(9, 30, 34, 0.55) 70%);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 0 0 7px rgba(255, 255, 255, 0.06), inset 0 2px 14px rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: opacity .25s ease, box-shadow .25s ease, left .18s ease, top .18s ease;
 }
-.dokunmatik-cihaz .joystick { display: block; opacity: .45; }
-.joystick.aktif { opacity: 1 !important; }
-.joystick-top { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); }
-.dokunmatik-cihaz .yardim-dugme { bottom: auto; top: 70px; }
+.joystick.aktif { opacity: 1; transition: opacity .1s ease; border-color: rgba(227, 184, 90, 0.9); box-shadow: 0 0 0 5px rgba(227, 184, 90, 0.18), 0 10px 28px rgba(0, 0, 0, 0.4); }
+.joy-oklar { position: absolute; inset: 0; width: 100%; height: 100%; }
+.joy-oklar path { fill: none; stroke: rgba(255, 255, 255, 0.78); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .12s ease; }
+.joystick[data-yon="u"] path[data-yon="u"], .joystick[data-yon="r"] path[data-yon="r"],
+.joystick[data-yon="d"] path[data-yon="d"], .joystick[data-yon="l"] path[data-yon="l"] { stroke: var(--altin); filter: drop-shadow(0 0 4px rgba(227, 184, 90, 0.9)); }
+.joystick-top {
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+  background: radial-gradient(circle at 38% 30%, #ffffff, #e9eef0 45%, #b9c6c9);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 -3px 6px rgba(0, 0, 0, 0.18), 0 0 0 3px rgba(255, 255, 255, 0.25);
+  transition: transform .18s cubic-bezier(.3, 1.6, .5, 1);
+}
+.joystick.aktif .joystick-top { transition: none; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 -3px 6px rgba(0, 0, 0, 0.18), 0 0 0 3px var(--altin); }
+
+.mk-dugme {
+  position: absolute; display: none; align-items: center; justify-content: center; gap: 2px; flex-direction: column;
+  border: 2px solid rgba(255, 255, 255, 0.55); border-radius: 50%; color: #fff; cursor: pointer;
+  background: radial-gradient(circle at 50% 30%, rgba(58, 163, 160, 0.45), rgba(9, 30, 34, 0.7) 75%);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), inset 0 2px 10px rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  font: 700 12px/1 var(--govde-font); letter-spacing: .03em; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: transform .12s ease, background .2s ease, border-color .2s ease;
+}
+.mk-dugme svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mk-dugme:active { transform: scale(.92); }
+/* Koş: sağ alttaki haritanın hemen üstünde (sağ başparmağın altında) */
+.kos-dugme { width: 84px; height: 84px; right: calc(max(16px, env(safe-area-inset-right)) + 43px); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 186px); }
+@media (max-width: 620px) { .kos-dugme { right: calc(max(16px, env(safe-area-inset-right)) + 18px); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 134px); } }
+.kos-dugme svg circle { fill: #fff; stroke: none; }
+.kos-dugme[aria-pressed="true"] { background: radial-gradient(circle at 50% 30%, #f6dfa5, var(--altin) 55%, var(--altin-koyu)); border-color: #fff3d0; color: var(--lacivert); box-shadow: 0 0 0 5px rgba(227, 184, 90, 0.25), 0 8px 22px rgba(0, 0, 0, 0.38); }
+.kos-dugme[aria-pressed="true"] svg { stroke: var(--lacivert); }
+.kos-dugme[aria-pressed="true"] svg circle { fill: var(--lacivert); }
+.menu-dugme { width: 52px; height: 52px; right: max(16px, env(safe-area-inset-right)); top: calc(max(12px, env(safe-area-inset-top)) + 58px); }
+.menu-dugme svg { width: 24px; height: 24px; fill: #fff; stroke: none; }
+.dokunmatik-cihaz.gezintide .joystick { display: block; }
+.dokunmatik-cihaz.gezintide .mk-dugme { display: flex; }
+.dokunmatik-cihaz.gezintide .vr-dugme { display: none; }   /* yön çubuğunun üstüne binmesin; VR menüde var */
+.dokunmatik-cihaz .yardim-dugme { bottom: auto; top: calc(max(12px, env(safe-area-inset-top)) + 58px); }
+.ikon-kos, .ikon-menu { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; position: relative; }
+.ikon-kos { background: radial-gradient(circle, var(--altin) 0 40%, transparent 42%); }
+.ikon-menu::before, .ikon-menu::after { content: ""; position: absolute; top: 6px; bottom: 6px; width: 3px; background: #fff; border-radius: 1px; }
+.ikon-menu::before { left: 7px; } .ikon-menu::after { right: 7px; }
+
+/* Duraklatma menüsündeki "Ana sayfaya dön" */
+.ana-sayfa-dugme { margin-top: 14px; font-size: 16px; padding: .85em 1.4em; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.4); text-decoration: none; color: #fff; display: inline-flex; gap: 8px; }
+.ana-sayfa-dugme[hidden] { display: none; }
+.ana-sayfa-dugme svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ana-sayfa-dugme:hover { background: rgba(255, 255, 255, 0.2); }
 
 .perde {
   position: absolute; inset: 0; display: grid; place-items: center; padding: 16px;
@@ -297,7 +349,9 @@ body.gezinti { background: #0d2a30; overflow: hidden; overscroll-behavior: none;
   .dugme.geri span:last-child { display: none; }
   .dugme.geri { padding: .75em .95em; }
   /* telefonda kart üstte dursun; alttaki joystick ve harita serbest kalsın */
-  .bilgi-karti { top: 76px; right: 12px; left: 76px; width: auto; max-height: 36vh; padding: 14px 16px; transform: translateY(calc(-100% - 100px)); }
+  .bilgi-karti { top: 76px; right: 12px; left: 76px; width: auto; max-height: 36vh; padding: 14px 16px; transform: translateY(calc(-100% - 140px)); }
+  /* dokunmatikte üstte ? ve Menü düğmeleri var: kart onların altında, tam genişlikte dursun */
+  .dokunmatik-cihaz .bilgi-karti { top: calc(max(12px, env(safe-area-inset-top)) + 120px); left: 12px; max-height: 32vh; }
   .bilgi-karti.acik { transform: none; }
   .kart-metin { font-size: 14px; }
   .kart-steam p { font-size: 13px; }

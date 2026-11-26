@@ -35,7 +35,20 @@ export class Arayuz {
         <div class="kart-steam"><strong>STEAM</strong><p></p></div>
       </aside>
       <canvas class="mini-harita" width="200" height="200" aria-label="Mini harita"></canvas>
-      <div class="joystick" aria-hidden="true"><div class="joystick-top"></div></div>
+      <div class="joystick" aria-hidden="true">
+        <svg class="joy-oklar" viewBox="0 0 160 160">
+          <path data-yon="u" d="M66 30 L80 16 L94 30" /><path data-yon="r" d="M130 66 L144 80 L130 94" />
+          <path data-yon="d" d="M66 130 L80 144 L94 130" /><path data-yon="l" d="M30 66 L16 80 L30 94" />
+        </svg>
+        <div class="joystick-top"></div>
+      </div>
+      <button type="button" class="mk-dugme kos-dugme" aria-pressed="false" data-tr-title="Koş" data-en-title="Run" title="Koş">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="14.5" cy="4" r="2.2"/><path d="M9 21l2.6-6.2 2.9 2.5V22M7 11.5l3-3.2h3.6l2.3 3.4 3 .9M11.4 8.6l-1.6 6.1-4.3.8"/></svg>
+        <span data-tr="Koş" data-en="Run">Koş</span>
+      </button>
+      <button type="button" class="mk-dugme menu-dugme" data-tr-title="Menü" data-en-title="Menu" title="Menü">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg>
+      </button>
       <button type="button" class="dugme yardim-dugme" data-tr-title="Kontroller" data-en-title="Controls" title="Kontroller">?</button>
       <button type="button" class="dugme vr-dugme" hidden><span data-tr="VR gözlükle gez" data-en="Enter VR">VR gözlükle gez</span></button>
       <div class="perde yukleniyor">
@@ -58,12 +71,18 @@ export class Arayuz {
           <div class="kontrol-listesi dokunmatik">
             <div><span class="ikon-joy" aria-hidden="true"></span> <span data-tr="Sol alttaki daireyle yürü" data-en="Walk with the circle at the bottom left">Sol alttaki daireyle yürü</span></div>
             <div><span class="ikon-kaydir" aria-hidden="true"></span> <span data-tr="Ekranı kaydırarak etrafına bak" data-en="Swipe the screen to look around">Ekranı kaydırarak etrafına bak</span></div>
+            <div><span class="ikon-kos" aria-hidden="true"></span> <span data-tr="Sağ alttaki Koş düğmesiyle koş" data-en="Run with the Run button at the bottom right">Sağ alttaki Koş düğmesiyle koş</span></div>
+            <div><span class="ikon-menu" aria-hidden="true"></span> <span data-tr="Sağ üstteki düğmeyle duraklat" data-en="Pause with the button at the top right">Sağ üstteki düğmeyle duraklat</span></div>
           </div>
           <p class="ipucu"><span data-tr="Parlayan" data-en="Walk up to the glowing">Parlayan</span> <span class="ipucu-i">i</span> <span data-tr="işaretli tabelalara yaklaşınca bilgi kartı açılır." data-en="signs to open an info card.">işaretli tabelalara yaklaşınca bilgi kartı açılır.</span></p>
           <div class="perde-dugmeler">
             <button type="button" class="dugme buyuk basla"><span data-tr="Gezintiye başla" data-en="Start the tour">Gezintiye başla</span></button>
             <button type="button" class="dugme vr-perde"><span aria-hidden="true">🥽</span> <span data-tr="VR gözlükle gez" data-en="Enter VR">VR gözlükle gez</span></button>
           </div>
+          <a class="dugme ana-sayfa-dugme" href="index.html" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2M6 9.6V20h4.4v-5.6h3.2V20H18V9.6"/></svg>
+            <span data-tr="Ana sayfaya dön" data-en="Back to home">Ana sayfaya dön</span>
+          </a>
           <p class="vr-mesaj" role="status" hidden></p>
         </div>
       </div>`;
@@ -104,24 +123,39 @@ export class Arayuz {
     const b = this.$('.baslangic');
     b.hidden = false;
     const dugme = this.$('.basla');
-    dugme.onclick = () => { b.hidden = true; baslaFn(); };
+    dugme.onclick = () => { b.hidden = true; this.gezintide(true); baslaFn(); };
     dugme.focus();
-    this.$('.yardim-dugme').onclick = () => {
-      this.$('.basla span').dataset.tr = 'Devam et';
-      this.$('.basla span').dataset.en = 'Continue';
-      applyLang(this.kok);
-      b.hidden = false;
-    };
+    this.$('.yardim-dugme').onclick = () => this.duraklatIste?.();
   }
 
+  // Duraklatma menüsü (Esc, telefonda Menü düğmesi): Devam et, VR, Ana sayfaya dön
   duraklat(gorunur) {
     const b = this.$('.baslangic');
     if (gorunur) {
       this.$('.basla span').dataset.tr = 'Devam et';
       this.$('.basla span').dataset.en = 'Continue';
+      this.$('.ana-sayfa-dugme').hidden = false;
       applyLang(this.kok);
     }
     b.hidden = !gorunur;
+    this.gezintide(!gorunur);
+    if (gorunur) this.$('.basla').focus();
+  }
+
+  // Telefon kontrolleri yalnızca gezinti sırasında görünür
+  gezintide(acik) { this.kok.classList.toggle('gezintide', acik); }
+
+  // Telefon düğmeleri: Koş (aç/kapa) ve Menü (duraklat)
+  dokunmatikDugmeler({ kos, menu }) {
+    const k = this.$('.kos-dugme');
+    k.onclick = () => {
+      const acik = k.getAttribute('aria-pressed') !== 'true';
+      k.setAttribute('aria-pressed', String(acik));
+      if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(12);
+      kos(acik);
+    };
+    this.$('.menu-dugme').onclick = () => menu();
+    this.duraklatIste = menu;
   }
 
   kartGoster(tanim) {
@@ -154,11 +188,18 @@ export class Arayuz {
     }
   }
 
-  joystickGoster(gorunur, x, y, dx = 0, dy = 0) {
-    this.joy.classList.toggle('aktif', gorunur);
+  // Yön çubuğu: dururken sol altta görünür; dokununca parmağın altına gelir, bırakınca yerine döner.
+  // İtilen yöndeki ok altın rengiyle yanar.
+  joystickGoster(gorunur, x, y, dx = 0, dy = 0, r = 1) {
+    const j = this.joy, top = j.querySelector('.joystick-top');
+    j.classList.toggle('aktif', gorunur);
     if (gorunur) {
-      this.joy.style.left = x + 'px'; this.joy.style.top = y + 'px';
-      this.joy.firstElementChild.style.transform = `translate(${dx}px, ${dy}px)`;
+      j.style.left = x + 'px'; j.style.top = y + 'px';
+      top.style.transform = `translate(${dx}px, ${dy}px)`;
+      const l = Math.hypot(dx, dy) / r;
+      j.dataset.yon = l < 0.3 ? '' : Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'r' : 'l') : (dy > 0 ? 'd' : 'u');
+    } else {
+      j.style.left = ''; j.style.top = ''; top.style.transform = ''; j.dataset.yon = '';
     }
   }
 

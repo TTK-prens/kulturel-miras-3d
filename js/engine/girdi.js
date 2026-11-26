@@ -1,10 +1,12 @@
 // Girdi (kontroller):
 //  - Bilgisayar: W A S D veya ok tuşları ile yürü, Shift ile koş, fare ile etrafa bak.
-//  - Telefon/tablet: sol alttaki joystick ile yürü, ekranın geri kalanını kaydırarak bak.
+//  - Telefon/tablet: sol alttaki yön çubuğu ile yürü, Koş düğmesiyle koş, ekranın geri kalanını kaydırarak bak.
 //  - VR gözlüğü: sol kol çubuğu ile yürü, sağ kol çubuğu ile dön.
 
 export const dokunmatikMi = () =>
   window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+
+const JOY_R = 56;   // yön çubuğu düğmesinin gidebildiği en uzak mesafe (px)
 
 export class Girdi {
   constructor(tuval) {
@@ -18,6 +20,7 @@ export class Girdi {
     this.joy = { id: null, x0: 0, y0: 0, x: 0, y: 0 };
     this.bakisDokunus = null;
     this.vrDonusBekle = 0;
+    this.kosDokunmatik = false;         // telefondaki Koş düğmesi
     this.kilitDegisti = () => {};
 
     addEventListener('keydown', (e) => {
@@ -66,6 +69,13 @@ export class Girdi {
   }
   kilidiAc() { if (document.pointerLockElement) document.exitPointerLock(); }
 
+  // Duraklatınca basılı kalan tuş, yön çubuğu ve sürükleme bırakılır (menüden dönünce kendi kendine yürümesin)
+  sifirla() {
+    this.tuslar.clear(); this.surukle = null; this.bakisDokunus = null;
+    this.joy.id = null; this.joy.x = this.joy.x0; this.joy.y = this.joy.y0;
+    this.joystickGoster?.(false);
+  }
+
   _dokunBasla(e) {
     if (!this.etkin) return;
     e.preventDefault();
@@ -73,7 +83,8 @@ export class Girdi {
       const solAlt = d.clientX < innerWidth * 0.45 && d.clientY > innerHeight * 0.35;
       if (solAlt && this.joy.id === null) {
         this.joy = { id: d.identifier, x0: d.clientX, y0: d.clientY, x: d.clientX, y: d.clientY };
-        this.joystickGoster?.(true, d.clientX, d.clientY, 0, 0);
+        this.joystickGoster?.(true, d.clientX, d.clientY, 0, 0, JOY_R);
+        if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8);   // hafif titreşim (destekleyen telefonlarda)
       } else if (this.bakisDokunus === null) {
         this.bakisDokunus = { id: d.identifier, x: d.clientX, y: d.clientY };
       }
@@ -85,9 +96,9 @@ export class Girdi {
       if (d.identifier === this.joy.id) {
         this.joy.x = d.clientX; this.joy.y = d.clientY;
         const dx = this.joy.x - this.joy.x0, dy = this.joy.y - this.joy.y0;
-        const l = Math.min(1, Math.hypot(dx, dy) / 55);
+        const l = Math.min(1, Math.hypot(dx, dy) / JOY_R);
         const a = Math.atan2(dy, dx);
-        this.joystickGoster?.(true, this.joy.x0, this.joy.y0, Math.cos(a) * l * 55, Math.sin(a) * l * 55);
+        this.joystickGoster?.(true, this.joy.x0, this.joy.y0, Math.cos(a) * l * JOY_R, Math.sin(a) * l * JOY_R, JOY_R);
       } else if (this.bakisDokunus && d.identifier === this.bakisDokunus.id) {
         this.bakX -= (d.clientX - this.bakisDokunus.x) * 0.006;
         this.bakY -= (d.clientY - this.bakisDokunus.y) * 0.006;
@@ -113,14 +124,14 @@ export class Girdi {
     if (T.has('KeyS') || T.has('ArrowDown')) ileri -= 1;
     if (T.has('KeyD') || T.has('ArrowRight')) yan += 1;
     if (T.has('KeyA') || T.has('ArrowLeft')) yan -= 1;
-    this.kos = T.has('ShiftLeft') || T.has('ShiftRight');
+    this.kos = T.has('ShiftLeft') || T.has('ShiftRight') || this.kosDokunmatik;
 
     if (this.joy.id !== null) {
       const dx = this.joy.x - this.joy.x0, dy = this.joy.y - this.joy.y0;
-      const l = Math.min(1, Math.hypot(dx, dy) / 55);
+      const l = Math.min(1, Math.hypot(dx, dy) / JOY_R);
       if (l > 0.12) {
         const a = Math.atan2(dy, dx);
-        yan += Math.cos(a) * l; ileri -= Math.sin(a) * l;   // itme miktarı kadar hız (koşma yok)
+        yan += Math.cos(a) * l; ileri -= Math.sin(a) * l;   // itme miktarı kadar hız (koşmak için Koş düğmesi)
       }
     }
 

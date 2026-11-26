@@ -203,6 +203,7 @@ export async function gezintiBaslat(ayar) {
       await renderer.xr.setSession(oturum);
       girdi.etkin = true;
       arayuz.duraklat(false);
+      arayuz.gezintide(false);           // VR'da ekran düğmeleri gerekmez
       kamera.position.set(0, 0, 0); kamera.rotation.set(0, 0, 0);
       oturum.addEventListener('end', () => { kamera.position.set(0, oyuncu.goz, 0); });
     } catch (e) {
@@ -213,7 +214,16 @@ export async function gezintiBaslat(ayar) {
 
   // ---- Başlat / duraklat ----
   arayuz.hazir(() => { girdi.etkin = true; girdi.kilitle(); });
-  girdi.kilitDegisti = (kilitli) => { if (!kilitli && !dokunmatikMi() && girdi.etkin && !renderer.xr.isPresenting) arayuz.duraklat(true); };
+  // Duraklat: yürüme durur, menü açılır (Devam et / VR / Ana sayfaya dön)
+  const durdur = () => {
+    if (renderer.xr.isPresenting) return;
+    girdi.etkin = false; girdi.sifirla(); girdi.kilidiAc();
+    arayuz.duraklat(true);
+  };
+  girdi.kilitDegisti = (kilitli) => { if (!kilitli && !dokunmatikMi() && girdi.etkin) durdur(); };
+  // İmleç kilitli değilken (sürükleyerek bakarken) Esc yine menüyü açsın
+  addEventListener('keydown', (e) => { if (e.code === 'Escape' && girdi.etkin && !girdi.kilitli) durdur(); });
+  arayuz.dokunmatikDugmeler({ kos: (acik) => { girdi.kosDokunmatik = acik; }, menu: durdur });
   renderer.domElement.addEventListener('click', () => { if (girdi.etkin && !girdi.kilitli) girdi.kilitle(); });
 
   // Hata ayıklama: konsoldan  window.gezinti.oyuncu.ucus = true  ile uçabilirsiniz
