@@ -81,8 +81,8 @@ sunucu.js, BASLAT.bat   Yerel sunucu
   Lisans: **CC BY 4.0**. Kaynak: Sketchfab ve Zenodo (Objaverse 1.0), DOI 10.5281/zenodo.10242410.
   Nasıl kullanıldı: tarama sitede gösterilmiyor; caminin bütün ölçüleri (gövde, galeriler, mihrap
   çıkıntısı, kubbe, minareler ve şerefe yükseklikleri, avlu) bu taramada ölçüldü ve cami kodla yeniden kuruldu.
-- **İshak Paşa Sarayı modeli:** proje ekibinin hazırladığı "Ishak Pasa Sarayi 1:1 Mimari 3B Modeli (115m x 50m)".
-  Lisansı ayrıca yazılmadı (DOĞRULANACAK). Bilgiler: TDV İslâm Ansiklopedisi ve Küre Ansiklopedisi.
+- **İshak Paşa Sarayı modeli:** "Ishak Pasa Sarayi 1:1 Mimari 3B Modeli (115m x 50m)"; proje ekibi Google Gemini
+  yapay zekâsıyla üretti. Proje ekibine aittir, ekibin izniyle paylaşılır. Bilgiler: TDV İslâm Ansiklopedisi ve Küre Ansiklopedisi.
 - **Selimiye Camii ve Malabadi Köprüsü sahneleri:** bu proje için tamamen kodla üretildi. Süslemeler temsilîdir.
 - **Ölçü ve bilgi kaynağı:** TDV İslâm Ansiklopedisi, "Selimiye Camii ve Külliyesi (Edirne)".
   Malabadi için Küre Ansiklopedisi "Malabadi Köprüsü", Türkçe ve İngilizce Vikipedi; görünüş için Wikimedia Commons fotoğrafları.
