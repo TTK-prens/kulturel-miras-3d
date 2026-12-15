@@ -308,6 +308,7 @@ function ustaElden(V, nesneler) {
   };
   // Düz damlar duvara kadar uzanmalı: dam ile duvar arasında 60 cm'ye kadar yatay boşluk da kapatılır (harem cam çatısı hariç)
   const cati = (o) => o.mx[1] - o.mn[1] < 1.1 && o.mn[1] > 3 && o.mx[0] - o.mn[0] > 2.5 && o.mx[2] - o.mn[2] > 2.5 && !((o.mn[0] + o.mx[0]) / 2 < -16 && o.mn[1] > 8 && o.mx[1] < 11.5);
+  const buyuk = (o) => Math.max(o.mx[0] - o.mn[0], o.mx[2] - o.mn[2]) >= 2.5 && o.mx[1] - o.mn[1] >= 1.0;   // duvar boyutunda parça
   let n = 0;
   for (let a = 0; a < kutular.length; a++) for (let b = a + 1; b < kutular.length; b++) {
     const A = kutular[a], B = kutular[b];
@@ -317,7 +318,10 @@ function ustaElden(V, nesneler) {
       if (Math.min(A.mx[o2], B.mx[o2]) - Math.max(A.mn[o2], B.mn[o2]) < 0.3) continue;
       let g0, g1, alt, ust;
       if (A.mx[ax] <= B.mn[ax]) { g0 = A.mx[ax]; g1 = B.mn[ax]; alt = A; ust = B; } else if (B.mx[ax] <= A.mn[ax]) { g0 = B.mx[ax]; g1 = A.mn[ax]; alt = B; ust = A; } else continue;
-      if (g1 - g0 < 0.005 || g1 - g0 > (ax !== 1 && (cati(A) || cati(B)) ? 0.6 : 0.4)) continue;
+      // İki büyük duvar arasında (ör. oda bölmesinin dış duvara 45–75 cm ulaşmadığı yerler) ve dam kenarlarında
+      // daha geniş boşluklar da kapatılır; bu genişlikte bir aralıktan zaten insan geçemez.
+      const genisAralik = ax !== 1 && ((buyuk(A) && buyuk(B)) || cati(A) || cati(B));
+      if (g1 - g0 < 0.005 || g1 - g0 > (genisAralik ? 0.76 : 0.4)) continue;
       const mn = [0, 0, 0], mx = [0, 0, 0];
       mn[ax] = g0 - 0.003; mx[ax] = g1 + 0.003;
       for (const k of [o1, o2]) { mn[k] = Math.max(A.mn[k], B.mn[k]); mx[k] = Math.min(A.mx[k], B.mx[k]); }
@@ -525,12 +529,19 @@ function sarayKur(sahne, V, nesneler) {
   // Mutfak: aynı açık renk taş, ama yüzyılların isi ve nemiyle sarı-kahve lekeli (fotoğraflardaki gibi)
   const mMutfak = patina(new THREE.MeshStandardMaterial({ map: acik.renk, normalMap: acik.normal, normalScale: new THREE.Vector2(0.8, 0.8), color: 0xffeedd, roughness: 0.93, ...ikiYuz }), { leke: 0.95, akinti: 0.9, nem: 0.6, zemin: PLATO + 0.1, renk: [0.6, 0.38, 0.17], guc: 1.7 });
   eskit(mMutfak, false);
-  const malzeme = { sacak: mSacak, tas: mTas, temel: mTas, zemin: mZemin, kubbe: mKubbe, dam: mDam, sus: mSus, ahsap: mAhsap, demir: mDemir, minare: mMinare, hTas: mHTas, hSus: mHSus, hZemin: mHZemin, bazalt: mBazalt, moloz: mMoloz, mutfak: mMutfak };
+  // Hamam ayrıntıları: cehennemlik tuğlaları, fil gözü camları, pişmiş toprak künkler, isli çukur tabanı
+  const tuglaT = D.kesmeTas({ tohum: 71, sira: 14, sutun: 5, renkA: [140, 66, 46], renkB: [178, 96, 68], derz: [176, 160, 140] });
+  tuglaT.renk.repeat.set(1 / 1.2, 1 / 1.2); tuglaT.normal.repeat.set(1 / 1.2, 1 / 1.2);
+  const mTugla = new THREE.MeshStandardMaterial({ map: tuglaT.renk, normalMap: tuglaT.normal, color: 0xd8c0b0, roughness: 0.95, ...ikiYuz });
+  const mFilGozu = new THREE.MeshStandardMaterial({ color: 0xe8f6ff, emissive: 0xd6ecff, emissiveIntensity: 1.6, roughness: 0.15, ...ikiYuz });
+  const mKunk = patina(new THREE.MeshStandardMaterial({ color: 0x9c6a50, roughness: 0.95, ...ikiYuz }), { leke: 0.7, akinti: 0.4, nem: 0, zemin: 0 });
+  const mIs = new THREE.MeshStandardMaterial({ color: 0x2a2420, roughness: 1, ...ikiYuz });
+  const malzeme = { sacak: mSacak, tas: mTas, temel: mTas, zemin: mZemin, kubbe: mKubbe, dam: mDam, sus: mSus, ahsap: mAhsap, demir: mDemir, minare: mMinare, hTas: mHTas, hSus: mHSus, hZemin: mHZemin, bazalt: mBazalt, moloz: mMoloz, mutfak: mMutfak, tugla: mTugla, filgozu: mFilGozu, kunk: mKunk, is: mIs };
   if (gruplar.camCati) { camCatiKur(grup, [...gruplar.camCati, HAMAM_CATISI]); delete gruplar.camCati; }
   // Gök yansıması gölgede kalan yüzleri (özellikle yukarı bakan döşemeleri) maviye boyuyordu.
   // Not: Three.js, sahnenin ortam haritasını kullanan malzemede envMapIntensity'yi yok sayar ve sahnenin
   // genel değerini (0,8) uygular; bu yüzden harita her malzemeye açıkça verilir, azaltma böylece işler.
-  for (const m of [mTas, mSus, mSacak, mKubbe, mZemin, mMinare, mDam, mAhsap, mHTas, mHSus, mHZemin, mBazalt, mMoloz, mMutfak]) {
+  for (const m of [mTas, mSus, mSacak, mKubbe, mZemin, mMinare, mDam, mAhsap, mHTas, mHSus, mHZemin, mBazalt, mMoloz, mMutfak, mTugla, mKunk, mIs]) {
     m.envMap = sahne.environment;
     m.envMapIntensity = m === mDam ? 0.6 : 0.4;
   }
@@ -829,6 +840,7 @@ function bugunkuHali(sahne) {
       engeller.push({ x0: x - w / 2 - 0.25, x1: x + w / 2 + 0.25, z0: z - 0.5, z1: z + 0.5, y1: 99 });
     }
   }
+  camiHalisi(grup);
   // zindan hücrelerinin demir parmaklıkları ve açık kapı kanatları (ince çubuklar yürüme haritasına girmez; elle eklenir)
   for (let k = 0; k < 5; k++) {
     const b = 26.4 + 5 * k;
@@ -836,6 +848,85 @@ function bugunkuHali(sahne) {
     engeller.push({ x0: b + 1.3, x1: b + 2.0, z0: -16.3, z1: -14.85, y1: -1 });
   }
   return { grup, engeller };
+}
+
+// ---- Cami halısı ----
+// Caminin harim döşemesi (modelde x 2,1…15,9; z −22,1…−6,9; üstü 0,62 m). Mihrap ve minber güney duvarındadır
+// (kıble güneye düşer), bu yüzden saflar doğu-batı doğrultusunda uzanır ve seccade nişlerinin ucu mihraba bakar.
+// Bugün Türkiye'deki camilerin çoğunda olduğu gibi: kırmızı zemin, her safta yan yana sivri kemerli seccadeler,
+// lacivert ve altın sarısı bordür. Saf derinliği 1,2 m, seccade genişliği 0,75 m.
+function camiHalisi(grup) {
+  const X0 = 2.18, X1 = 15.82, Z0 = -22.02, Z1 = -7.12, Y = 0.655, SAF = 1.2, SEC = 0.75, KENAR = 0.32;
+  // 1) Saf dokusu: bir seccade (0,75 × 1,2 m) — tuvalin üstü kuzey, altı güney (mihrap tarafı)
+  const W = 192, H = 304, c = D.tuval(W, H), g = c.getContext('2d'), r = D.rastgele(88);
+  g.fillStyle = '#8e1622'; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 2600; i++) { const t = r(); g.fillStyle = `rgba(${t < 0.5 ? '60,6,12' : '190,60,60'},${(r() * 0.12).toFixed(2)})`; g.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2); }   // ilmek dokusu
+  // saf çizgisi (her safın başında altın sarısı + lacivert şerit)
+  g.fillStyle = '#1c2a5c'; g.fillRect(0, 0, W, 14);
+  g.fillStyle = '#d2a64a'; g.fillRect(0, 14, W, 4); g.fillRect(0, H - 4, W, 4);
+  // seccadeyi ayıran ince dikey çizgi
+  g.fillStyle = '#5e0c16'; g.fillRect(0, 18, 3, H - 22); g.fillRect(W - 3, 18, 3, H - 22);
+  // sivri kemerli niş (ucu güneye, mihraba bakar)
+  const nis = (k, renk, cizgi) => {
+    const x0 = 20 + k, x1 = W - 20 - k, yb = 30 + k, ys = H * 0.6, yt = H - 22 - k, m = W / 2;
+    g.beginPath(); g.moveTo(x0, yb); g.lineTo(x1, yb); g.lineTo(x1, ys);
+    g.quadraticCurveTo(x1, yt - 30, m, yt); g.quadraticCurveTo(x0, yt - 30, x0, ys); g.closePath();
+    if (renk) { g.fillStyle = renk; g.fill(); }
+    if (cizgi) { g.strokeStyle = cizgi; g.lineWidth = 4; g.stroke(); }
+  };
+  nis(0, '#b3242f', '#d2a64a'); nis(10, null, '#1c2a5c'); nis(18, '#a01d29', null);
+  // nişin içinde lale ve karanfil motifli orta göbek
+  g.save(); g.translate(W / 2, H * 0.5);
+  for (let k = 0; k < 8; k++) { g.rotate(Math.PI / 4); g.fillStyle = k % 2 ? '#d2a64a' : '#21346b'; g.beginPath(); g.ellipse(0, -15, 6, 15, 0, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = '#efe0bd'; g.beginPath(); g.arc(0, 0, 7, 0, Math.PI * 2); g.fill(); g.restore();
+  const lale = (x, y, s) => { g.fillStyle = '#d2a64a'; g.beginPath(); g.moveTo(x, y + 10 * s); g.quadraticCurveTo(x - 9 * s, y, x - 6 * s, y - 10 * s); g.lineTo(x - 2 * s, y - 4 * s); g.lineTo(x, y - 12 * s); g.lineTo(x + 2 * s, y - 4 * s); g.lineTo(x + 6 * s, y - 10 * s); g.quadraticCurveTo(x + 9 * s, y, x, y + 10 * s); g.fill(); g.fillRect(x - 1, y + 10 * s, 2, 12 * s); };
+  lale(W / 2, H * 0.74, -1); lale(W / 2 - 40, H * 0.68, -0.7); lale(W / 2 + 40, H * 0.68, -0.7);   // lalelerin başı mihraba
+  // nişin ucunun iki yanında küçük köşe motifleri
+  g.fillStyle = '#21346b'; for (const x of [16, W - 16]) { g.beginPath(); g.arc(x, H - 34, 7, 0, Math.PI * 2); g.fill(); }
+  const doku = D.doku(c, { tekrar: [1, 1] });
+  doku.repeat.set(1, 1);
+  // 2) Halı yüzeyi: UV'ler metre cinsinden, bir seccade = 1 doku tekrarı. Saflar kıble duvarından (güney) başlar.
+  const ix0 = X0 + KENAR, ix1 = X1 - KENAR, iz0 = Z0 + KENAR, iz1 = Z1 - KENAR;
+  const yuzey = new THREE.BufferGeometry();
+  const P = [ix0, Y, iz0, ix1, Y, iz0, ix1, Y, iz1, ix0, Y, iz1];
+  const u = (x) => (x - (ix0 + ix1) / 2) / SEC + 0.5, v = (z) => (iz1 - z) / SAF;   // v = 0 güneyde (mihrap önünde ilk saf)
+  const UV = [u(ix0), v(iz0), u(ix1), v(iz0), u(ix1), v(iz1), u(ix0), v(iz1)];   // dokunun alt kenarı (niş ucu) güneye
+  yuzey.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  yuzey.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2));
+  yuzey.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+  yuzey.setIndex([0, 2, 1, 0, 3, 2]);
+  const mHali = new THREE.MeshStandardMaterial({ map: doku, roughness: 1, envMapIntensity: 0.2 });
+  const hali = new THREE.Mesh(yuzey, mHali); hali.receiveShadow = true; hali.name = 'cami-halisi'; grup.add(hali);
+  // 3) Bordür: lacivert zemin üzerinde altın sarısı çizgiler ve tekrar eden küçük çiçekler (dört kenar)
+  const bc = D.tuval(256, 64), bg = bc.getContext('2d');
+  bg.fillStyle = '#1c2a5c'; bg.fillRect(0, 0, 256, 64);
+  bg.fillStyle = '#d2a64a'; bg.fillRect(0, 6, 256, 4); bg.fillRect(0, 54, 256, 4);
+  bg.fillStyle = '#8e1622'; bg.fillRect(0, 0, 256, 6); bg.fillRect(0, 58, 256, 6);
+  for (let x = 16; x < 256; x += 32) {
+    bg.fillStyle = '#c23a3e'; bg.beginPath(); bg.moveTo(x, 18); bg.lineTo(x + 12, 32); bg.lineTo(x, 46); bg.lineTo(x - 12, 32); bg.closePath(); bg.fill();
+    bg.fillStyle = '#efe0bd'; bg.beginPath(); bg.arc(x, 32, 4, 0, Math.PI * 2); bg.fill();
+  }
+  const bDoku = D.doku(bc, { tekrar: [1, 1] });
+  const mBordur = new THREE.MeshStandardMaterial({ map: bDoku, roughness: 1, envMapIntensity: 0.2 });
+  const seritler = [];
+  // her şerit: uzunluk boyunca 0,8 m'de bir tekrar; köşeler üst üste biner
+  const serit = (ax, bx, az, bz, boyuncaX) => {
+    const L = boyuncaX ? bx - ax : bz - az, t = L / 0.8;
+    const p = boyuncaX ? [ax, Y, bz, bx, Y, bz, bx, Y, az, ax, Y, az] : [ax, Y, az, ax, Y, bz, bx, Y, bz, bx, Y, az];
+    const s = new THREE.BufferGeometry();
+    s.setAttribute('position', new THREE.Float32BufferAttribute(p.map((q, i) => (i % 3 === 1 ? q + 0.001 : q)), 3));
+    s.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, t, 0, t, 1, 0, 1], 2));
+    s.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+    s.setIndex([0, 1, 2, 0, 2, 3]); seritler.push(s);
+  };
+  serit(X0, X1, Z0, iz0, true); serit(X0, X1, iz1, Z1, true);
+  serit(X0, ix0, iz0, iz1, false); serit(ix1, X1, iz0, iz1, false);
+  for (const s of seritler) { const m = new THREE.Mesh(s, mBordur); m.receiveShadow = true; grup.add(m); }
+  // 4) Halının kalınlığı: kenarlarda 3 cm'lik koyu kırmızı yan yüz (döşemeden kalkık durmasın diye)
+  const mYan = new THREE.MeshStandardMaterial({ color: 0x4a0d14, roughness: 1 });
+  for (const [x0, x1, z0, z1] of [[X0, X1, Z0, Z0 + 0.01], [X0, X1, Z1 - 0.01, Z1], [X0, X0 + 0.01, Z0, Z1], [X1 - 0.01, X1, Z0, Z1]]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.035, z1 - z0), mYan); b.position.set((x0 + x1) / 2, Y - 0.017, (z0 + z1) / 2); grup.add(b);
+  }
 }
 
 // Eski kapı kanadı ahşabı: dikey tahtalar, yaşlanmış koyu kahve

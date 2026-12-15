@@ -112,6 +112,14 @@ sunucu.js, BASLAT.bat   Yerel sunucu
   Ölçüler fotoğraflardan oranlandı; oda sırası, kapı ve pencere yerleri temsilîdir (DOĞRULANACAK).
   Kaynaklar: TDV İslâm Ansiklopedisi; Karaköse Haber (10.11.2025); Wikimedia Commons'ta Francesco Bini (2022) ve
   Dosseman (2012) fotoğrafları (CC BY-SA 4.0; yalnızca örnek alındı, sitede gösterilmez).
+- **Aralıklar kapatıldı (2. onarım):** oda bölmelerinin dış duvara 45–75 cm ulaşmadığı yerler (selamlık odaları,
+  ikinci avlunun kuzey odaları, harem üst kat duvarları), caminin doğu duvarı ile avlu duvarı arasındaki 70 cm'lik
+  yarık ve harem tavanı ile duvar arasındaki 70 cm'lik açıklık taşla dolduruldu (iki büyük duvar ya da dam arasında 76 cm'ye kadar).
+- **Cami halısı:** caminin harimine kırmızı zeminli, saf saf seccade nişli, lacivert-altın bordürlü cami halısı serildi;
+  mihrap güney duvarında olduğu için nişlerin ucu mihraba bakar (desen temsilîdir).
+- **Hamam ayrıntıları:** yıkanmalık çukurunda tuğla cehennemlik ayakları (pilpaye), iki kubbede yıldız biçimli fil gözleri,
+  soyunmalık nişlerinde taş sekiler, havuz odasında duvara gömülü pişmiş toprak künkler ve taş lüle (hepsi Osmanlı
+  hamamlarına bakılarak temsilî eklendi).
 - Gölgede kalan yüzeylerin mavimsi görünmesi düzeltildi: Three.js sahnenin ortam ışığını kullanan malzemelerde
   "yansıma azaltma" ayarını yok sayıyordu; ortam haritası her malzemeye açıkça verildi.
 - Yürüme hızı gerçek insan hızıdır: yürüme 2,2 m/sn, Shift ile koşma 5 m/sn.

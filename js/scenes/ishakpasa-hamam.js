@@ -282,6 +282,74 @@ export function hamamKur(V, nesneler) {
     levhaEkle(levha(M.x0, M.x1, Y0, M.tavan, [], pen), [0, M.z1], [1, 0], [0, -1], 0, 0.02, 'mutfak');
   }
 
+  // ---- 7) Hamam ayrıntıları ----
+  // a) Cehennemlik (alttan ısıtma): yıkanmalık çukurunun dibinde, döşemeyi taşıyan tuğla ayaklar (pilpaye).
+  //    Osmanlı hamamlarında sıcaklık bölümünün döşemesi bu ayaklara oturur; külhandan gelen sıcak duman
+  //    ayakların arasında dolaşıp döşemeyi ısıtır. Bugün döşeme çöktüğü için ayaklar görünür (temsilî düzen).
+  {
+    const A = 0.24, ARA = 0.6, ust = Y0 - 0.12;
+    for (let x = ci[0] + 0.35; x < ci[1] - 0.2; x += ARA) for (let z = ci[2] + 0.35; z < ci[3] - 0.2; z += ARA) {
+      const kirik = Math.abs(Math.sin(x * 12.9898 + z * 78.233)) % 1;        // bazıları yıkılmış, kısa kalmış
+      const boy = kirik < 0.3 ? 0.2 + kirik : ust - C.taban;
+      kutu(x - A / 2, x + A / 2, C.taban, C.taban + boy, z - A / 2, z + A / 2, 'tugla');
+      if (kirik >= 0.3) kutu(x - 0.2, x + 0.2, C.taban + boy, C.taban + boy + 0.05, z - 0.2, z + 0.2, 'tugla');   // üstündeki kare tuğla başlık
+    }
+    // külhandan gelen sıcak hava kanalının ağzı (güney duvarı) zaten var; yanına is lekesi
+    kutu(ci[0] + 0.02, ci[1] - 0.02, C.taban + 0.001, C.taban + 0.004, ci[2] + 0.02, ci[3] - 0.02, 'is');
+  }
+  // b) Fil gözleri: kubbelerde ışığın süzüldüğü yıldız biçimli küçük cam delikler (iki sıra)
+  {
+    const yildiz = (r1, r2, n) => {
+      const s = new THREE.Shape();
+      for (let i = 0; i <= 2 * n; i++) { const a = i * Math.PI / n, r = i % 2 ? r2 : r1; (i ? s.lineTo : s.moveTo).call(s, Math.cos(a) * r, Math.sin(a) * r); }
+      return s;
+    };
+    const filGozu = (cx, cz, y0, R, aci, yon, r) => {
+      const p = new THREE.Vector3(cx + Math.cos(yon) * Math.cos(aci) * (R - 0.012), y0 + Math.sin(aci) * (R - 0.012), cz + Math.sin(yon) * Math.cos(aci) * (R - 0.012));
+      const merkez = new THREE.Vector3(cx, y0, cz);
+      const g = new THREE.ExtrudeGeometry(yildiz(r, r * 0.55, 8), { depth: 0.03, bevelEnabled: false });
+      g.translate(0, 0, -0.015);
+      g.applyMatrix4(new THREE.Matrix4().lookAt(p, merkez, new THREE.Vector3(0, 1, 0)).setPosition(p));
+      ekle(g, 'filgozu');
+      // gözün çevresindeki koyu harç halkası
+      const h = new THREE.RingGeometry(r * 1.02, r * 1.35, 16); h.translate(0, 0, 0.006);
+      h.applyMatrix4(new THREE.Matrix4().lookAt(p, merkez, new THREE.Vector3(0, 1, 0)).setPosition(p));
+      ekle(h, 'hSus');
+    };
+    for (let i = 0; i < 12; i++) filGozu(YIK.x, YIK.z, YIK.kasnak, YIK.s, 0.72, i * Math.PI / 6, 0.12);
+    for (let i = 0; i < 16; i++) filGozu(SOY.x, SOY.z, SOY.ust, SOY.a, 0.62, (i + 0.5) * Math.PI / 8, 0.13);
+  }
+  // c) Soyunmalıkta nişlerin dibinde taş sekiler (oturup soyunulan yerler); kapı yüzlerinde yok
+  for (const y of yuzler) {
+    if (y.k === 2 || y.k === 6) continue;
+    const w = y.genis ? 2.3 : 1.0, dis = 0.32, h = 0.45;
+    const g = new THREE.BoxGeometry(w, h, L1 + dis);
+    g.translate(0, Y0 + h / 2, (L1 - dis) / 2 - 0.0);
+    g.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(y.t[0], 0, y.t[1]), new THREE.Vector3(0, 1, 0), new THREE.Vector3(y.n[0], 0, y.n[1])).setPosition(y.o[0], 0, y.o[1]));
+    ekle(g, 'hSus');
+    // sekinin önündeki yuvarlatılmış taş kenar (silme)
+    const s = new THREE.CylinderGeometry(0.05, 0.05, w, 8); s.rotateZ(Math.PI / 2); s.translate(0, Y0 + h - 0.03, -dis + 0.02);
+    s.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(y.t[0], 0, y.t[1]), new THREE.Vector3(0, 1, 0), new THREE.Vector3(y.n[0], 0, y.n[1])).setPosition(y.o[0], 0, y.o[1]));
+    ekle(s, 'hSus');
+  }
+  // d) Havuz odasında duvara gömülü pişmiş toprak su künkleri (suyu havuza ve kurnalara taşıyan borular);
+  //    sıvası dökülmüş duvarda yer yer açıkta, bir parçası kırık
+  {
+    const kunk = (x0, x1, y, z) => {
+      for (let x = x0; x < x1 - 0.05; x += 0.42) {
+        const L = Math.min(0.4, x1 - x), b = new THREE.CylinderGeometry(0.055, 0.055, L, 10); b.rotateZ(Math.PI / 2); b.translate(x + L / 2, y, z); ekle(b, 'kunk');
+        const ag = new THREE.CylinderGeometry(0.07, 0.07, 0.06, 10); ag.rotateZ(Math.PI / 2); ag.translate(x + L - 0.03, y, z); ekle(ag, 'kunk');   // iki künkün birleştiği geniş ağız
+      }
+    };
+    const KZ = BLOK.z1 - 0.025;                                                 // künkler duvara yarı gömülü
+    kunk(BLOK.x0 + 0.05, -41.6, 2.9, KZ);
+    kunk(-41.0, -40.2, 2.9, KZ);                                   // kırık parça
+    const dus = new THREE.CylinderGeometry(0.055, 0.055, 2.3, 10); dus.translate(-41.55, 2.9 - 1.15 + 0.06, KZ); ekle(dus, 'kunk');   // havuza inen düşey künk
+    // havuza su döken taş lüle
+    kutu(-41.72, -41.38, Y0 + 0.5, Y0 + 0.74, BLOK.z1 - 0.12, BLOK.z1, 'bazalt');
+    const lule = new THREE.CylinderGeometry(0.03, 0.035, 0.2, 8); lule.rotateX(Math.PI / 2); lule.translate(-41.55, Y0 + 0.6, BLOK.z1 - 0.2); ekle(lule, 'demir');
+  }
+
   // Yürüme: çukura ve havuza girilmez (çıkışı olmayan derinlikler)
   const engeller = [
     { x0: ci[0] - 0.05, x1: ci[1] + 0.05, z0: ci[2] - 0.05, z1: ci[3] + 0.05, y1: 99 },
