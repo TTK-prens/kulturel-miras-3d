@@ -47,7 +47,8 @@ export class Oyuncu {
     const r = this.yaricap;
     for (const [c, s] of HALKA) {
       const gi = this.yurume(x + c * r, z + s * r, y0);
-      if (gi == null || gi - y0 > this.adim) return null;
+      // derin bir düşüş de engel sayılır: altında zindan/bodrum olan duvarlarda "zemin" aşağıda bulunur, gövde duvara girmesin
+      if (gi == null || gi - y0 > this.adim || y0 - gi > this.dusme) return null;
     }
     return g;
   }
