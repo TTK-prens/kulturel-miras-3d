@@ -27,6 +27,7 @@ function araziY(x, z) {
 
 gezintiBaslat({
   ad: { tr: 'Selimiye Camii', en: 'Selimiye Mosque' },
+  ses: 'selimiye',
   gunes: { yukseklik: 47, yon: 150 },
   gunesGucu: 2.9,
   yarimKure: 1.05,

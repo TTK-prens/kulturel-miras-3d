@@ -3,83 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Cultural Heritage 3D Tour</title>
-  <meta name="description" content="Kültürel Mirası STEAM ile Canlandır: Selimiye Camii, Malabadi Köprüsü ve İshak Paşa Sarayı'nı tarayıcıda 3 boyutlu gezin.">
+  <title>Digital Museum — Cultural Heritage 3D Tour</title>
+  <meta name="description" content="Ecdadın İzinde Dijital Müze — eTwinning projesi: Selimiye Camii, Malabadi Köprüsü, İshak Paşa Sarayı ve Ankara Kalesi'ni tarayıcıda 3 boyutlu, sesli anlatımla gezin.">
+  <meta property="og:title" content="Ecdadın İzinde Dijital Müze — Kültürel Miras 3D Gezi">
+  <meta property="og:description" content="Dört tarihî yapıyı 3B gez, sesli anlatımı dinle, STEAM görevlerini çöz. eTwinning projesi.">
+  <meta property="og:image" content="https://ttk-prens.github.io/kulturel-miras-3d/assets/img/ankara.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 54h48v4H8zM14 54V36a18 18 0 0 1 36 0v18z' fill='%23e3b85a'/%3E%3Cpath d='M31 6h2v12h-2z' fill='%23e3b85a'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/ana-sayfa.css">
 </head>
-<body>
+<body class="ana">
   <header class="site-ust">
     <a class="marka" href="index.html">
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 54h48v4H8zM14 54V36a18 18 0 0 1 36 0v18z" fill="#1f7a75"/><path d="M31 6h2v12h-2z" fill="#e3b85a"/><circle cx="32" cy="20" r="3" fill="#e3b85a"/></svg>
-      <span data-tr="Kültürel Miras 3D Gezi" data-en="Cultural Heritage 3D Tour">Kültürel Miras 3D Gezi</span>
+      <span data-tr="Ecdadın İzinde Dijital Müze" data-en="Digital Museum">Ecdadın İzinde Dijital Müze</span>
     </a>
+    <nav class="ust-menu" aria-label="Menü">
+      <a href="#muze" data-tr="Müze" data-en="Museum">Müze</a>
+      <a href="#yapilar" data-tr="Nasıl ayakta?" data-en="How they stand">Nasıl ayakta?</a>
+      <a href="#oyun" data-tr="Oyun" data-en="Game">Oyun</a>
+      <a href="#paylas" data-tr="QR" data-en="QR">QR</a>
+    </nav>
     <div class="dil-secici" role="group" aria-label="Dil / Language">
       <button type="button" data-dil="tr">TR</button>
       <button type="button" data-dil="en">EN</button>
     </div>
   </header>
 
-  <section class="kahraman">
+  <section class="kahraman renkli">
     <div class="kahraman-ic">
-      <span class="ust-etiket" data-tr="eTwinning projesi" data-en="eTwinning project">eTwinning projesi</span>
-      <h1 data-tr="Kültürel Mirası STEAM ile Canlandır" data-en="Bring Cultural Heritage to Life with STEAM">Kültürel Mirası STEAM ile Canlandır</h1>
-      <p data-tr="Anadolu'nun üç tarihî yapısını tarayıcında üç boyutlu gez. Yürü, etrafına bak, bilgi tabelalarını oku ve yapıların arkasındaki bilim, teknoloji, mühendislik, sanat ve matematiği keşfet."
-         data-en="Explore three historic buildings of Anatolia in 3D right in your browser. Walk around, look up, read the info signs and discover the science, technology, engineering, art and maths behind them.">Anadolu'nun üç tarihî yapısını tarayıcında üç boyutlu gez.</p>
+      <div class="rozetler">
+        <span class="etw-rozet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/><path d="M7 12.5c1.6-3.4 8.4-3.4 10 0M7 12.5c1.6 3.4 8.4 3.4 10 0" stroke="#2c5aa0" stroke-width="2" fill="none"/></svg>eTwinning</span>
+        <span class="r-rozet steam">STEAM</span>
+        <span class="r-rozet okul" data-tr="Ankara Atatürk Anadolu Lisesi" data-en="Ankara Atatürk Anatolian High School">Ankara Atatürk Anadolu Lisesi</span>
+      </div>
+      <h1><span data-tr="Ecdadın İzinde" data-en="In Our Ancestors’ Footsteps">Ecdadın İzinde</span> <em data-tr="Dijital Müze" data-en="Digital Museum">Dijital Müze</em></h1>
+      <p class="alt-baslik" data-tr="Kültürel Mirası STEAM ile Canlandır" data-en="Bring Cultural Heritage to Life with STEAM">Kültürel Mirası STEAM ile Canlandır</p>
+      <p data-tr="Anadolu'nun dört tarihî yapısını tarayıcında üç boyutlu gez. Yürü, bilgi tabelalarına yaklaş, sesli anlatımı dinle ve yapıların arkasındaki bilim, teknoloji, mühendislik, sanat ve matematiği keşfet."
+         data-en="Explore four historic buildings of Anatolia in 3D right in your browser. Walk around, go up to the info signs, listen to the narration and discover the science, technology, engineering, art and maths behind them.">Anadolu'nun dört tarihî yapısını tarayıcında üç boyutlu gez.</p>
+      <div class="kahraman-dugmeler">
+        <a class="dugme parlak" href="#muze"><span aria-hidden="true">🏛️</span> <span data-tr="Müzeye gir" data-en="Enter the museum">Müzeye gir</span></a>
+        <a class="dugme cam" href="#oyun"><span aria-hidden="true">🧩</span> <span data-tr="Eşleştirme oyunu" data-en="Matching game">Eşleştirme oyunu</span></a>
+        <span class="sayac" hidden><span aria-hidden="true">👀</span> <b class="sayac-toplam">…</b> <span data-tr="ziyaret" data-en="visits">ziyaret</span></span>
+      </div>
       <div class="steam-harfleri" aria-label="STEAM">
-        <span><b>S</b> <span data-tr="Bilim" data-en="Science">Bilim</span></span>
-        <span><b>T</b> <span data-tr="Teknoloji" data-en="Technology">Teknoloji</span></span>
-        <span><b>E</b> <span data-tr="Mühendislik" data-en="Engineering">Mühendislik</span></span>
-        <span><b>A</b> <span data-tr="Sanat" data-en="Art">Sanat</span></span>
-        <span><b>M</b> <span data-tr="Matematik" data-en="Maths">Matematik</span></span>
+        <span class="s"><b>S</b> <span data-tr="Bilim" data-en="Science">Bilim</span></span>
+        <span class="t"><b>T</b> <span data-tr="Teknoloji" data-en="Technology">Teknoloji</span></span>
+        <span class="e"><b>E</b> <span data-tr="Mühendislik" data-en="Engineering">Mühendislik</span></span>
+        <span class="a"><b>A</b> <span data-tr="Sanat" data-en="Art">Sanat</span></span>
+        <span class="m"><b>M</b> <span data-tr="Matematik" data-en="Maths">Matematik</span></span>
       </div>
     </div>
+    <svg class="siluet" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="rgba(255,255,255,0.10)" d="M0 170V120h60v-30h14v30h40V60h10v-8h6v8h10v60h70a70 70 0 0 1 140 0h20V95h12V40l4-24 4 24v55h12v25h90q10-60 90-70 80 10 90 70h40v-40l20-8 20 8v40h20V70l16-10 16 10v50h60a120 90 0 0 1 240 0h40V88l12-12 12 12v32h60V170Z"/>
+      <path fill="#f8f3e8" d="M0 170v-22q360 22 720 0t720 0v22Z"/>
+    </svg>
   </section>
 
   <main>
-    <section class="kartlar" aria-label="Yapılar">
-      <a class="yapi-karti" href="selimiye.html">
+    <section class="kartlar dortlu" id="muze" aria-label="Sergi salonları">
+      <a class="yapi-karti renk-selimiye" href="selimiye.html">
         <div class="resim">
           <img src="assets/img/selimiye.jpg" alt="Selimiye Camii'nin 3B görünümü" data-tr-alt="Selimiye Camii'nin 3B görünümü" data-en-alt="3D view of the Selimiye Mosque" loading="lazy">
           <span class="rozet" data-tr="Edirne" data-en="Edirne">Edirne</span>
+          <span class="rozet ses-rozet">🔊 TR · EN</span>
         </div>
         <div class="govde">
           <span class="yer" data-tr="16. yüzyıl · Mimar Sinan" data-en="16th century · Mimar Sinan">16. yüzyıl · Mimar Sinan</span>
           <h3 data-tr="Selimiye Camii" data-en="Selimiye Mosque">Selimiye Camii</h3>
-          <p data-tr="Mimar Sinan'ın &quot;ustalık eserim&quot; dediği cami. Gerçek bir 3B taramadan alınan ölçülerle kodla kurulan caminin minarelerini, avlusunu ve büyük kubbesini gez."
-             data-en="The mosque Mimar Sinan called his &quot;masterpiece&quot;. Explore its minarets, courtyard and great dome, built in code with measurements from a real 3D scan.">Mimar Sinan'ın "ustalık eserim" dediği cami.</p>
-          <span class="eylem"><span data-tr="Gezmeye başla" data-en="Start exploring">Gezmeye başla</span> →</span>
+          <p data-tr="Mimar Sinan'ın &quot;ustalık eserim&quot; dediği cami. Minarelerini, avlusunu ve 31 m'lik büyük kubbesini gez."
+             data-en="The mosque Mimar Sinan called his &quot;masterpiece&quot;. Explore its minarets, courtyard and 31 m great dome.">Mimar Sinan'ın "ustalık eserim" dediği cami.</p>
+          <span class="eylem"><span data-tr="Gezmeye başla" data-en="Start exploring">Gezmeye başla</span> → <small class="kart-sayac" data-anahtar="selimiye"></small></span>
         </div>
       </a>
-      <a class="yapi-karti" href="malabadi.html">
+      <a class="yapi-karti renk-malabadi" href="malabadi.html">
         <div class="resim">
           <img src="assets/img/malabadi.jpg" alt="Malabadi Köprüsü'nün 3B görünümü" data-tr-alt="Malabadi Köprüsü'nün 3B görünümü" data-en-alt="3D view of the Malabadi Bridge" loading="lazy">
           <span class="rozet" data-tr="Diyarbakır · Batman" data-en="Diyarbakır · Batman">Diyarbakır · Batman</span>
+          <span class="rozet ses-rozet">🔊 TR · EN</span>
         </div>
         <div class="govde">
           <span class="yer" data-tr="12. yüzyıl · Artuklular" data-en="12th century · Artuqids">12. yüzyıl · Artuklular</span>
           <h3 data-tr="Malabadi Köprüsü" data-en="Malabadi Bridge">Malabadi Köprüsü</h3>
-          <p data-tr="Batman Çayı üzerindeki tarihî taş köprü. 38,60 m açıklıklı sivri kemerinin üstünden yürü, kayaya oturan ayağını, odalarını ve geçit cephesini keşfet. Kaynaklardaki ölçülerle kodla kuruldu."
-             data-en="A historic stone bridge over the Batman River. Walk over its 38.60 m pointed arch and explore the foot set on bedrock, its rooms and the passage façade. Built in code using measurements from sources.">Batman Çayı üzerindeki tarihî taş köprü.</p>
-          <span class="eylem"><span data-tr="Gezmeye başla" data-en="Start exploring">Gezmeye başla</span> →</span>
+          <p data-tr="Batman Çayı üzerindeki taş köprü. 38,60 m açıklıklı sivri kemerinin üstünden yürü, odalarına in."
+             data-en="A stone bridge over the Batman River. Walk over its 38.60 m pointed arch and go down into its rooms.">Batman Çayı üzerindeki taş köprü.</p>
+          <span class="eylem"><span data-tr="Gezmeye başla" data-en="Start exploring">Gezmeye başla</span> → <small class="kart-sayac" data-anahtar="malabadi"></small></span>
         </div>
       </a>
-      <a class="yapi-karti" href="ishakpasa.html">
+      <a class="yapi-karti renk-ishakpasa" href="ishakpasa.html">
         <div class="resim">
           <img src="assets/img/ishakpasa.jpg" alt="İshak Paşa Sarayı'nın 3B görünümü" data-tr-alt="İshak Paşa Sarayı'nın 3B görünümü" data-en-alt="3D view of the İshak Paşa Palace" loading="lazy">
           <span class="rozet" data-tr="Ağrı · Doğubayazıt" data-en="Ağrı · Doğubayazıt">Ağrı · Doğubayazıt</span>
+          <span class="rozet ses-rozet">🔊 TR · EN</span>
         </div>
         <div class="govde">
           <span class="yer" data-tr="18. yüzyıl · Osmanlı" data-en="18th century · Ottoman">18. yüzyıl · Osmanlı</span>
           <h3 data-tr="İshak Paşa Sarayı" data-en="İshak Paşa Palace">İshak Paşa Sarayı</h3>
-          <p data-tr="Ağrı Dağı'na bakan tepedeki 115 × 50 m'lik saray. Taç kapıdan gir, iki avluyu, camiyi, türbeyi ve harem dairesini gez."
-             data-en="A 115 × 50 m palace on a hill facing Mount Ağrı (Ararat). Enter through the grand gate and explore the two courtyards, the mosque, the tomb and the harem.">Ağrı Dağı'na bakan tepedeki saray.</p>
-          <span class="eylem"><span data-tr="Gezmeye başla" data-en="Start exploring">Gezmeye başla</span> →</span>
+          <p data-tr="Ağrı Dağı'na bakan saray. Taç kapıdan gir; avluları, camiyi, hamamı ve haremi gez."
+             data-en="A palace facing Mount Ağrı (Ararat). Enter through the grand gate and explore the courtyards, mosque, bath and harem.">Ağrı Dağı'na bakan saray.</p>
+          <span class="eylem"><span data-tr="Gezmeye başla" data-en="Start exploring">Gezmeye başla</span> → <small class="kart-sayac" data-anahtar="ishakpasa"></small></span>
         </div>
       </a>
+      <a class="yapi-karti renk-ankara" href="ankara.html">
+        <div class="resim">
+          <img src="assets/img/ankara.jpg" alt="Ankara Kalesi'nin 3B görünümü" data-tr-alt="Ankara Kalesi'nin 3B görünümü" data-en-alt="3D view of Ankara Castle" loading="lazy">
+          <span class="rozet" data-tr="Ankara" data-en="Ankara">Ankara</span>
+          <span class="rozet ses-rozet">🔊 TR · EN</span>
+          <span class="rozet yeni" data-tr="YENİ" data-en="NEW">YENİ</span>
+        </div>
+        <div class="govde">
+          <span class="yer" data-tr="Galatlar'dan Osmanlı'ya" data-en="From the Galatians to the Ottomans">Galatlar'dan Osmanlı'ya</span>
+          <h3 data-tr="Ankara Kalesi" data-en="Ankara Castle">Ankara Kalesi</h3>
+          <p data-tr="Başkentin kalbi. Beşgen burçları, Hisar Kapısı, devşirme taşlar, Alâeddin Camii, renkli Ankara evleri ve Ak Kale."
+             data-en="The heart of the capital. Pentagonal towers, the Citadel Gate, reused stones, the Alaeddin Mosque, colourful Ankara houses and Ak Kale.">Başkentin kalbi.</p>
+          <span class="eylem"><span data-tr="Gezmeye başla" data-en="Start exploring">Gezmeye başla</span> → <small class="kart-sayac" data-anahtar="ankara"></small></span>
+        </div>
+      </a>
+    </section>
+
+    <section class="ozellikler" aria-label="Özellikler">
+      <div class="oz o1"><span aria-hidden="true">🔊</span><b data-tr="Sesli anlatım" data-en="Audio narration">Sesli anlatım</b><small data-tr="Bir yere yaklaşınca Türkçe ya da İngilizce anlatmaya başlar" data-en="Starts telling the story in Turkish or English as you walk up">Bir yere yaklaşınca anlatmaya başlar</small></div>
+      <div class="oz o2"><span aria-hidden="true">🚶</span><b data-tr="Gerçek boyutta gez" data-en="Walk at real scale">Gerçek boyutta gez</b><small data-tr="Bilgisayar, telefon, tablet ve VR gözlük" data-en="Computer, phone, tablet and VR headset">Bilgisayar, telefon, tablet ve VR</small></div>
+      <div class="oz o3"><span aria-hidden="true">🧪</span><b data-tr="STEAM görevleri" data-en="STEAM challenges">STEAM görevleri</b><small data-tr="Her tabelada küçük bir bilim, mühendislik ya da matematik sorusu" data-en="Every sign has a small science, engineering or maths question">Her tabelada küçük bir soru</small></div>
+      <div class="oz o4"><span aria-hidden="true">🧩</span><b data-tr="Eşleştirme oyunu" data-en="Matching game">Eşleştirme oyunu</b><small data-tr="Öğrendiklerini test et" data-en="Test what you have learned">Öğrendiklerini test et</small></div>
+    </section>
+
+    <section class="bolum" id="yapilar">
+      <h2 data-tr="Yapılar nasıl ayakta duruyor?" data-en="How do the buildings stand?">Yapılar nasıl ayakta duruyor?</h2>
+      <p class="aciklama" data-tr="Malzemeler ve taşıyıcı biçimler, basit çizimlerle. Oklar yükün (ağırlığın) yere nasıl indiğini gösterir."
+         data-en="Materials and load-bearing shapes in simple drawings. The arrows show how the load (weight) travels down to the ground.">Malzemeler ve taşıyıcı biçimler, basit çizimlerle.</p>
+      <div class="cizimler">
+        <figure class="cizim renk-malabadi">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Sivri kemer">
+            <defs><marker id="ok1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+            <path d="M20 180V150H70Q75 60 160 30Q245 60 250 150H300V180Z" fill="#e9d8b4" stroke="#7a5a2e" stroke-width="2"/>
+            <path d="M95 180V150Q100 85 160 60Q220 85 225 150V180Z" fill="#bfe6f5"/>
+            <path d="M95 150Q100 85 160 60Q220 85 225 150" fill="none" stroke="#7a5a2e" stroke-width="10" stroke-dasharray="12 3"/>
+            <rect x="152" y="50" width="16" height="18" fill="#f2c14e" stroke="#7a5a2e"/>
+            <path d="M160 22V45M130 70L100 128M190 70L220 128" stroke="#c0392b" stroke-width="4" marker-end="url(#ok1)"/>
+            <path d="M95 192H225" stroke="#1f3f7a" stroke-width="2" marker-start="url(#ok1)" marker-end="url(#ok1)"/>
+            <text x="160" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="#7a5a2e" data-tr="kilit taşı" data-en="keystone">kilit taşı</text>
+            <text x="160" y="172" text-anchor="middle" font-size="13" font-weight="700" fill="#1f3f7a" data-tr="38,60 m" data-en="38.60 m">38,60 m</text>
+          </svg>
+          <figcaption><b data-tr="Malabadi · Sivri kemer" data-en="Malabadi · Pointed arch">Malabadi · Sivri kemer</b><span data-tr="Kemer taşları birbirini iterek ağırlığı iki yandaki ayaklara aktarır. Malzeme: kesme taş." data-en="The arch stones push against each other and pass the weight to the piers on both sides. Material: cut stone.">Kemer taşları ağırlığı ayaklara aktarır.</span></figcaption>
+        </figure>
+        <figure class="cizim renk-selimiye">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Kubbe ve sekiz ayak">
+            <defs><marker id="ok2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+            <polygon points="160,20 226,47 253,113 226,179 160,206 94,179 67,113 94,47" transform="translate(0 -13) scale(1 0.95)" fill="#dff1f7" stroke="#1f5f8a" stroke-width="2"/>
+            <circle cx="160" cy="95" r="74" fill="#bcd9ea" stroke="#1f5f8a" stroke-width="3"/>
+            <g fill="#1f5f8a">
+              <circle cx="160" cy="13" r="9"/><circle cx="218" cy="37" r="9"/><circle cx="242" cy="95" r="9"/><circle cx="218" cy="153" r="9"/>
+              <circle cx="160" cy="177" r="9"/><circle cx="102" cy="153" r="9"/><circle cx="78" cy="95" r="9"/><circle cx="102" cy="37" r="9"/>
+            </g>
+            <g stroke="#c0392b" stroke-width="3" marker-end="url(#ok2)"><path d="M160 74V30"/><path d="M200 95H226"/><path d="M120 95H94"/><path d="M160 116V160"/><path d="M178 77L206 49"/><path d="M142 113L114 141"/></g>
+            <text x="160" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#0d2a30" data-tr="⌀ 31,30 m" data-en="⌀ 31.30 m">⌀ 31,30 m</text>
+            <text x="285" y="190" text-anchor="end" font-size="12" font-weight="700" fill="#1f5f8a" data-tr="8 ayak" data-en="8 piers">8 ayak</text>
+          </svg>
+          <figcaption><b data-tr="Selimiye · Kubbe ve sekiz ayak" data-en="Selimiye · Dome and eight piers">Selimiye · Kubbe ve sekiz ayak</b><span data-tr="Dev kubbenin ağırlığı sekiz büyük ayağa paylaştırılır; sekizgen plan simetriktir. Malzeme: kesme taş, mermer, kurşun." data-en="The weight of the great dome is shared by eight large piers; the octagonal plan is symmetrical. Materials: cut stone, marble, lead.">Kubbenin ağırlığı sekiz ayağa paylaştırılır.</span></figcaption>
+        </figure>
+        <figure class="cizim renk-ishakpasa">
+          <svg viewBox="0 0 320 200" role="img" aria-label="İshak Paşa Sarayı planı">
+            <rect x="12" y="40" width="296" height="128" fill="#fbe3c8" stroke="#a0522d" stroke-width="2.5"/>
+            <rect x="26" y="70" width="70" height="80" fill="#fff6e8" stroke="#a0522d"/>
+            <rect x="104" y="62" width="96" height="96" fill="#fff6e8" stroke="#a0522d"/>
+            <rect x="208" y="52" width="88" height="104" fill="#f3c9a3" stroke="#a0522d"/>
+            <rect x="12" y="100" width="14" height="22" fill="#a0522d"/>
+            <path d="M18 111h70" stroke="#c0392b" stroke-width="3" stroke-dasharray="6 5"/>
+            <circle cx="150" cy="84" r="10" fill="#7fb7d9"/>
+            <text x="61" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#7a3a14" data-tr="1. avlu" data-en="1st court">1. avlu</text>
+            <text x="152" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#7a3a14" data-tr="2. avlu" data-en="2nd court">2. avlu</text>
+            <text x="252" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#7a3a14" data-tr="harem" data-en="harem">harem</text>
+            <text x="150" y="88" text-anchor="middle" font-size="9" fill="#0d2a30" data-tr="cami" data-en="mosque">cami</text>
+            <text x="160" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#7a3a14">115 m × 50 m</text>
+            <text x="16" y="96" font-size="10" fill="#7a3a14" data-tr="taç kapı" data-en="gate">taç kapı</text>
+          </svg>
+          <figcaption><b data-tr="İshak Paşa · Avlulu plan" data-en="İshak Paşa · Courtyard plan">İshak Paşa · Avlulu plan</b><span data-tr="Odalar avluların çevresine dizilir; avlular ışık ve hava verir. Kalın taş duvarlar dağdaki soğuğa karşı korur." data-en="Rooms are arranged around courtyards, which bring light and air. Thick stone walls protect against the mountain cold.">Odalar avluların çevresine dizilir.</span></figcaption>
+        </figure>
+        <figure class="cizim renk-ankara">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Beşgen burç">
+            <defs><marker id="ok4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>
+            <rect x="0" y="40" width="320" height="34" fill="#9e9aa4" stroke="#4b4652" stroke-width="2"/>
+            <polygon points="120,74 200,74 214,130 160,172 106,130" fill="#b9b4bf" stroke="#4b4652" stroke-width="2.5"/>
+            <g stroke="#c0392b" stroke-width="3" fill="none" marker-end="url(#ok4)"><path d="M100 196L150 166L112 140"/><path d="M236 196L176 162L212 142"/></g>
+            <text x="160" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#2f2a36">540°</text>
+            <text x="160" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#4b4652" data-tr="andezit sur (14–16 m)" data-en="andesite wall (14–16 m)">andezit sur (14–16 m)</text>
+            <rect x="30" y="50" width="22" height="10" fill="#fff"/><rect x="250" y="56" width="30" height="9" fill="#fff"/>
+          </svg>
+          <figcaption><b data-tr="Ankara Kalesi · Beşgen burç" data-en="Ankara Castle · Pentagonal tower">Ankara Kalesi · Beşgen burç</b><span data-tr="Sivri köşe dışarı bakar; çarpan taş ve gülleler kayar. İç açılar toplamı (5 − 2) × 180° = 540°. Malzeme: andezit ve devşirme mermer (beyaz)." data-en="The pointed corner faces outwards, so stones and cannonballs glance off. Sum of the interior angles: (5 − 2) × 180° = 540°. Materials: andesite and reused marble (white).">Sivri köşe dışarı bakar.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="bolum" id="oyun">
+      <h2 data-tr="Eşleştirme oyunu" data-en="Matching game">Eşleştirme oyunu</h2>
+      <p class="aciklama" data-tr="Soldan bir yapı seç, sonra sağdan ona uyan kartı seç. Üç turu da bitir!" data-en="Pick a building on the left, then the matching card on the right. Finish all three rounds!">Soldan bir yapı seç, sonra sağdan ona uyan kartı seç.</p>
+      <div class="oyun" aria-live="polite">
+        <div class="oyun-ust"><span class="oyun-tur"></span><span class="oyun-puan"></span></div>
+        <div class="oyun-alan"><div class="oyun-sol"></div><div class="oyun-sag"></div></div>
+        <div class="oyun-son" hidden>
+          <div class="kupa" aria-hidden="true">🏆</div>
+          <p class="oyun-son-yazi"></p>
+          <button type="button" class="dugme parlak oyun-tekrar"><span data-tr="Yeniden oyna" data-en="Play again">Yeniden oyna</span></button>
+        </div>
       </div>
     </section>
 
@@ -87,7 +216,7 @@
       <h2 data-tr="Nasıl gezilir?" data-en="How to explore">Nasıl gezilir?</h2>
       <p class="aciklama" data-tr="Bilgisayarda, telefonda ve tablette çalışır. VR gözlüğün varsa (WebXR destekli tarayıcıyla) sanal gerçeklikte de gezebilirsin."
          data-en="Works on computers, phones and tablets. If you have a VR headset (with a WebXR browser) you can also explore in virtual reality.">Bilgisayarda, telefonda ve tablette çalışır.</p>
-      <div class="nasil">
+      <div class="nasil dortlu">
         <div>
           <h3><span class="simge" aria-hidden="true">⌨️</span><span data-tr="Bilgisayar" data-en="Computer">Bilgisayar</span></h3>
           <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <span data-tr="ile yürü, fareyle bak, Shift ile koş. Esc duraklatır." data-en="to walk, mouse to look, Shift to run. Esc pauses.">ile yürü, fareyle bak, Shift ile koş. Esc duraklatır.</span></p>
@@ -96,6 +225,10 @@
           <h3><span class="simge" aria-hidden="true">📱</span><span data-tr="Telefon ve tablet" data-en="Phone and tablet">Telefon ve tablet</span></h3>
           <p data-tr="Sol alttaki daireyle (joystick) yürü, ekranın kalanını parmağınla kaydırarak etrafına bak."
              data-en="Walk with the circle (joystick) at the bottom left and swipe the rest of the screen to look around.">Sol alttaki daireyle yürü, ekranı kaydırarak bak.</p>
+        </div>
+        <div>
+          <h3><span class="simge" aria-hidden="true">🔊</span><span data-tr="Sesli anlatım" data-en="Narration">Sesli anlatım</span></h3>
+          <p><span data-tr="Tabelaya yaklaşınca kendiliğinden başlar. Dil düğmesi anlatımın dilini de değiştirir." data-en="Starts by itself when you walk up to a sign. The language button also switches the narration language.">Tabelaya yaklaşınca kendiliğinden başlar.</span> <kbd>L</kbd> <span data-tr="yeniden dinle," data-en="replay,">yeniden dinle,</span> <kbd>M</kbd> <span data-tr="sesi kapat." data-en="mute.">sesi kapat.</span></p>
         </div>
         <div>
           <h3><span class="simge" aria-hidden="true">🥽</span><span data-tr="VR gözlük" data-en="VR headset">VR gözlük</span></h3>
@@ -109,11 +242,25 @@
       <h2 data-tr="Bu gezide STEAM" data-en="STEAM in this tour">Bu gezide STEAM</h2>
       <p class="aciklama" data-tr="Her tabelada yapıyla ilgili küçük bir STEAM görevi bulacaksın." data-en="Every sign includes a small STEAM challenge about the building.">Her tabelada yapıyla ilgili küçük bir STEAM görevi bulacaksın.</p>
       <div class="steam-izgara">
-        <div><b>S</b><h3 data-tr="Bilim" data-en="Science">Bilim</h3><p data-tr="Güneşin yönü hesaplanır; pencerelerden giren ışığı ve gölgeleri incele." data-en="The sun's direction is calculated; study the light through the windows and the shadows.">Güneşin yönü hesaplanır.</p></div>
-        <div><b>T</b><h3 data-tr="Teknoloji" data-en="Technology">Teknoloji</h3><p data-tr="Fotogrametri: yüzlerce fotoğraftan 3B model. Bu site WebGL ve Three.js ile çalışır." data-en="Photogrammetry: a 3D model from hundreds of photos. This site runs on WebGL and Three.js.">Fotogrametri ve WebGL.</p></div>
-        <div><b>E</b><h3 data-tr="Mühendislik" data-en="Engineering">Mühendislik</h3><p data-tr="Kemer ve kubbe, ağır yükü taşıyıcılara nasıl aktarır?" data-en="How do arches and domes carry heavy loads down to their supports?">Kemer ve kubbe.</p></div>
-        <div><b>A</b><h3 data-tr="Sanat" data-en="Art">Sanat</h3><p data-tr="İznik çinileri, kalem işleri ve renkli camlar." data-en="İznik tiles, painted decoration and stained glass.">İznik çinileri.</p></div>
-        <div><b>M</b><h3 data-tr="Matematik" data-en="Maths">Matematik</h3><p data-tr="Sekizgen plan, sivri kemer geometrisi, benzer üçgenlerle yükseklik ölçme." data-en="Octagonal plans, pointed-arch geometry, measuring heights with similar triangles.">Sekizgen, kemer, üçgen.</p></div>
+        <div><b>S</b><h3 data-tr="Bilim" data-en="Science">Bilim</h3><p data-tr="Andezit ve mermer nasıl oluşur? Güneşin yönü, ışık ve gölgeler; taşkın suyu köprüye neden zarar verir?" data-en="How do andesite and marble form? The sun's direction, light and shadows; why can flood water damage a bridge?">Taşlar, ışık ve su.</p></div>
+        <div><b>T</b><h3 data-tr="Teknoloji" data-en="Technology">Teknoloji</h3><p data-tr="Fotogrametri, WebGL ve Three.js ile 3B; yapay zekâ seslendirmesiyle iki dilli anlatım." data-en="3D with photogrammetry, WebGL and Three.js; bilingual narration with AI text-to-speech.">Fotogrametri, WebGL ve yapay zekâ sesi.</p></div>
+        <div><b>E</b><h3 data-tr="Mühendislik" data-en="Engineering">Mühendislik</h3><p data-tr="Kemer, kubbe, beşgen burç ve ahşap çatkı yükü nasıl taşır?" data-en="How do arches, domes, pentagonal towers and timber frames carry loads?">Kemer, kubbe, burç ve çatkı.</p></div>
+        <div><b>A</b><h3 data-tr="Sanat" data-en="Art">Sanat</h3><p data-tr="İznik çinileri, taş oymalar, renkli Ankara evleri ve devşirme mermerler." data-en="İznik tiles, stone carvings, colourful Ankara houses and reused marbles.">Çini, oyma ve renkli evler.</p></div>
+        <div><b>M</b><h3 data-tr="Matematik" data-en="Maths">Matematik</h3><p data-tr="Sekizgen plan ve simetri, sivri kemer geometrisi, beşgenin açıları, eğim ve ufuk uzaklığı." data-en="Octagonal plans and symmetry, pointed-arch geometry, pentagon angles, slope and the distance to the horizon.">Simetri, açılar ve eğim.</p></div>
+      </div>
+    </section>
+
+    <section class="bolum" id="paylas">
+      <h2 data-tr="Paylaş: QR kod" data-en="Share: QR code">Paylaş: QR kod</h2>
+      <div class="qr-kutu">
+        <img src="assets/img/qr.svg" alt="Müze bağlantısının QR kodu" data-tr-alt="Müze bağlantısının QR kodu" data-en-alt="QR code of the museum link" width="180" height="180">
+        <div>
+          <p data-tr="Telefonunun kamerasıyla okut, müze telefonunda açılsın. Bilim fuarında, okul panosunda ve eTwinning sayfasında paylaşabilirsin."
+             data-en="Scan it with your phone camera to open the museum on your phone. Share it at the science fair, on the school board and on the eTwinning page.">Telefonunun kamerasıyla okut.</p>
+          <p class="baglanti"><a href="https://ttk-prens.github.io/kulturel-miras-3d/">ttk-prens.github.io/kulturel-miras-3d</a>
+            <button type="button" class="dugme kopyala"><span data-tr="Bağlantıyı kopyala" data-en="Copy link">Bağlantıyı kopyala</span></button></p>
+          <p class="sayac-satir" hidden><span aria-hidden="true">👀</span> <span data-tr="Ana sayfa ziyaretleri:" data-en="Home page visits:">Ana sayfa ziyaretleri:</span> <b class="sayac-toplam">…</b></p>
+        </div>
       </div>
     </section>
 
@@ -160,6 +307,20 @@
           </dl>
         </article>
         <article class="kaynak">
+          <h3 data-tr="Ankara Kalesi (kodla yapılan sahne)" data-en="Ankara Castle (scene built in code)">Ankara Kalesi (kodla yapılan sahne)</h3>
+          <dl>
+            <dt data-tr="Sahibi" data-en="Owner">Sahibi</dt><dd data-tr="Bu eTwinning projesi (tamamen kodla üretildi, dış model kullanılmadı)" data-en="This eTwinning project (generated entirely in code, no external model)">Bu eTwinning projesi</dd>
+            <dt data-tr="Bilgi kaynakları" data-en="Information sources">Bilgi kaynakları</dt><dd><a href="https://turkiyeturizmansiklopedisi.com/ankara-kalesi" rel="noopener" target="_blank">Türkiye Turizm Ansiklopedisi — "Ankara Kalesi"</a> · <a href="https://en.wikipedia.org/wiki/%C4%B0%C3%A7_Kale" rel="noopener" target="_blank">Wikipedia — "İç Kale"</a> · <a href="https://www.ankarakalesi.com/kopyas%C4%B1-ba%C5%9Fkent-ankara-n%C4%B1n-tarih%C3%A7esi" rel="noopener" target="_blank">ankarakalesi.com — Tarihçe</a> <span data-tr="(İç Kale ve Dış Kale, 14–16 m surlar, çoğu beşgen 42 burç, Dış Kale'nin 20'ye yakın kulesi, Akkale/Alitaşı, Hisar Kapısı, tarihler)" data-en="(Inner and Outer Castle, 14–16 m walls, 42 mostly pentagonal towers, about 20 towers of the Outer Castle, Akkale/Alitaşı, the Citadel Gate, dates)">(surlar, burçlar, kapılar, tarihler)</span></dd>
+            <dt data-tr="Not" data-en="Note">Not</dt><dd data-tr="Temsilî canlandırmadır: plan küçültüldü, burç sayısı azaltıldı; evlerin, Alâeddin Camii'nin ve Ak Kale'nin yerleri ve ölçüleri yaklaşıktır. Kitabe yazıları temsilîdir." data-en="A representative reconstruction: the plan was made smaller and there are fewer towers; the positions and sizes of the houses, the Alaeddin Mosque and Ak Kale are approximate. Inscription texts are representative.">Temsilî canlandırmadır.</dd>
+          </dl>
+        </article>
+        <article class="kaynak">
+          <h3 data-tr="Sesli anlatım" data-en="Audio narration">Sesli anlatım</h3>
+          <dl>
+            <dt data-tr="Sesler" data-en="Voices">Sesler</dt><dd data-tr="Tabela metinleri Microsoft Edge sinir ağı sesleriyle (Türkçe: Emel, İngilizce: Ava) edge-tts aracı kullanılarak seslendirildi." data-en="The sign texts were voiced with Microsoft Edge neural voices (Turkish: Emel, English: Ava) using the edge-tts tool.">Microsoft Edge sinir ağı sesleri (edge-tts).</dd>
+          </dl>
+        </article>
+        <article class="kaynak">
           <h3>Three.js</h3>
           <dl>
             <dt data-tr="Sahibi" data-en="Owner">Sahibi</dt><dd>three.js authors — <a href="https://threejs.org" rel="noopener" target="_blank">threejs.org</a></dd>
@@ -185,8 +346,14 @@
 
   <footer class="site-alt">
     <div class="ic">
-      <span data-tr="Kültürel Mirası STEAM ile Canlandır — eTwinning projesi" data-en="Bring Cultural Heritage to Life with STEAM — an eTwinning project">Kültürel Mirası STEAM ile Canlandır — eTwinning projesi</span>
-      <a href="#kaynaklar" style="color:#e3b85a" data-tr="Kaynaklar" data-en="Sources">Kaynaklar</a>
+      <div>
+        <b data-tr="Ecdadın İzinde Dijital Müze" data-en="In Our Ancestors’ Footsteps: A Digital Museum">Ecdadın İzinde Dijital Müze</b><br>
+        <span data-tr="Kültürel Mirası STEAM ile Canlandır — eTwinning projesi · Ankara Atatürk Anadolu Lisesi" data-en="Bring Cultural Heritage to Life with STEAM — an eTwinning project · Ankara Atatürk Anatolian High School">Kültürel Mirası STEAM ile Canlandır — eTwinning projesi</span>
+      </div>
+      <div class="alt-baglantilar">
+        <span class="sayac" hidden>👀 <b class="sayac-toplam">…</b> <span data-tr="ziyaret" data-en="visits">ziyaret</span></span>
+        <a href="#kaynaklar" data-tr="Kaynaklar" data-en="Sources">Kaynaklar</a>
+      </div>
     </div>
   </footer>
 

@@ -1,6 +1,7 @@
-# Kültürel Miras 3D Gezi — "Kültürel Mirası STEAM ile Canlandır"
+# Ecdadın İzinde Dijital Müze — "Kültürel Mirası STEAM ile Canlandır"
 
-eTwinning projesi için tarayıcıda çalışan, üç boyutlu kültürel miras gezisi.
+eTwinning projesi için tarayıcıda çalışan, üç boyutlu ve sesli anlatımlı kültürel miras gezisi (Ankara Atatürk Anadolu Lisesi).
+Giriş ekranı, dört sergi salonu (yapı), taşıyıcı biçim çizimleri, eşleştirme oyunu ve QR kod ana sayfadadır.
 Three.js (r170) ile yapıldı; kurulum veya derleme gerekmez.
 
 | Yapı | Durum | Nasıl yapıldı |
@@ -8,6 +9,7 @@ Three.js (r170) ile yapıldı; kurulum veya derleme gerekmez.
 | **Selimiye Camii** (Edirne) | Hazır | Tamamen kodla, ölçüler fotogrametrik taramadan (gerçek boyut): dış cephe, iki katlı yan galeriler, mihrap çıkıntısı, payandalar, dört minare (yivli gövde, üçer şerefe), kubbe ve ağırlık kuleleri, revaklı avlu (18 kubbe, şadırvan), son cemaat yeri, iç mekân ve hat yazıları |
 | **Malabadi Köprüsü** (Diyarbakır–Batman) | Hazır | Tamamen kodla, kaynaklardaki ölçülerle (150 m, 7,20 m, açıklık 38,60 m, yükseklik 19 m) ve fotoğraflara bakılarak: kayaya oturan sivri ana kemer, suyun içinde sel yaranlı ayak, geçit cephesi ve kitabe kuşağı, odaların pencereleri, kapı kulesi ve kulübe, dirsekli uzun yaklaşım ve tahliye gözleri, kireçtaşı kıyı, turkuaz nehir |
 | **İshak Paşa Sarayı** (Ağrı) | Hazır | Proje ekibinin 1:1 ölçekli 3B modeli (115 × 50 m, OBJ), bugünkü haline benzetildi: eskimiş kızıl-kahve taş, harem üstünde cam koruma çatısı, girilebilen zindan ve selamlık odaları, müze kulübesi, banklar, sergilenen oyma taşlar; arazi ve Ağrı Dağı kodla eklendi |
+| **Ankara Kalesi** (Ankara) | Hazır | Tamamen kodla, temsilî (plan küçültüldü): andezit İç Kale surları (13 m) ve beşgen burçlar, Hisar Kapısı, devşirme mermer taşlar ve yazıt, merdivenle çıkılan Ak Kale (bayraklı, en yüksek nokta), içine girilen Alâeddin Camii (ahşap sütunlar, mihrap, minber), renkli iki katlı Ankara evleri (cumbalı, ahşap çatkılı), yer yer yıkık Dış Kale ve çevrede şehir |
 
 ## Siteyi açmak
 
@@ -27,6 +29,7 @@ hizmetine (ör. GitHub Pages, Netlify) yüklemeniz yeterlidir.
 - **Telefon / tablet:** sol alttaki daire (joystick) ile yürü, ekranı kaydırarak bak.
 - **VR gözlük:** "VR gözlükle gez" düğmesi (WebXR destekli tarayıcıda). Sol kol çubuğu yürü, sağ kol çubuğu dön.
 - Parlayan **i** işaretli tabelalara yaklaşınca iki dilli bilgi kartı açılır.
+- **Sesli anlatım:** bir tabelaya yaklaşınca o yerin anlatımı kendiliğinden başlar (Türkçe ya da İngilizce, seçili dile göre). Gezintiye başlarken karşılama anlatımı çalar. `L` yeniden dinle, `M` ya da sağ üstteki hoparlör düğmesi sesi aç/kapat.
 - Site varsayılan olarak **İngilizce** açılır (eTwinning). Sağ üstteki **TR / EN** düğmesi tüm yazıların dilini değiştirir (seçim hatırlanır).
 - Yavaş bir cihazda adres sonuna `?kalite=dusuk` ekleyebilirsiniz (ör. `selimiye.html?kalite=dusuk`).
 
@@ -47,6 +50,26 @@ güvenilir bir kaynaktan kontrol edip etiketi silin; sitede bu etiket sarı renk
 - Malabadi: kabartma figürlerin köprüdeki tam yeri; kervan odalarının iç ölçüleri ve merdivenlerin yeri
   (canlandırmada iki odaya da merdivenle inilebilir, bu kısımlar temsilîdir). (Ölçüler, tarihler, odalar ve kapılar Küre Ansiklopedisi
   ile Türkçe/İngilizce Vikipedi'den alındı. Ana kemer açıklığı için bazı haberlerde 40,86 m de geçer.)
+
+## Sesli anlatımı güncellemek
+
+Ses dosyaları `assets/ses/<sahne>/<tabela-id>.<tr|en>.mp3` adındadır ve tabela metinlerinden üretilir
+(Microsoft Edge sinir ağı sesleri: Türkçe **Emel**, İngilizce **Ava**). Bir tabela yazısını değiştirdikten sonra:
+
+```
+pip install edge-tts
+node araclar/metinler.mjs > metinler.json
+python araclar/ses-uret.py metinler.json
+```
+
+Yalnızca yazısı değişen tabelaların sesi yeniden üretilir (`.imza` dosyaları bunu takip eder).
+
+## Ziyaretçi sayacı
+
+Yayındaki sitede (github.io) her sayfa açılışı ücretsiz [Abacus](https://abacus.jasoncameron.dev) sayacıyla sayılır;
+kişisel bilgi gönderilmez. Ana sayfada toplam ziyaret ve her yapının kartında kaç kez gezildiği görünür.
+Sayıları doğrudan görmek için: `https://abacus.jasoncameron.dev/get/ttkprens-kulturel-miras-3d/ana-sayfa`
+(`ana-sayfa` yerine `selimiye`, `malabadi`, `ishakpasa`, `ankara`). Bilgisayarda (localhost) denerken sayılmaz.
 
 ## Klasör yapısı
 

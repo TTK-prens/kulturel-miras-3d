@@ -167,3 +167,9 @@ export const IC_UYARI = {
   tr: 'İç mekân, gerçek ölçüler (kubbe 31,30 m çap, 42,25 m yükseklik) ve fotoğraflar esas alınarak kodla kurulmuş bir canlandırmadır; süslemeler temsilîdir.',
   en: 'The interior was coded from real measurements (dome 31.30 m wide, 42.25 m high) and photographs; the decorations are representative.',
 };
+
+// Sahneye girince çalan karşılama anlatımı
+export const KARSILAMA = {
+  tr: "Selimiye Camii'ne hoş geldin! Mimar Sinan'ın ustalık eserim dediği bu caminin avlusunu, minarelerini ve dev kubbesini birlikte gezelim. Parlayan bilgi tabelalarına yaklaştıkça sana anlatmaya başlayacağım.",
+  en: "Welcome to the Selimiye Mosque! Let's explore the courtyard, the minarets and the great dome of the building Mimar Sinan called his masterpiece. As you get close to the glowing info signs, I will start telling you about it.",
+};

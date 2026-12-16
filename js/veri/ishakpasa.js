@@ -165,3 +165,9 @@ export const UYARI = {
   tr: 'Bu saray, proje ekibinin hazırladığı 1:1 ölçekli 3B modelle, bugünkü haline benzetilerek gösterilmektedir: eskimiş taşlar, haremin üstündeki cam koruma çatısı, müze kulübesi ve banklar. Ana ölçüler gerçeğe uygundur; iç bölümler ve süslemeler temsilîdir.',
   en: 'This palace is shown with a 1:1 scale 3D model made by the project team, styled after how it looks today: weathered stone, the glass protective roof over the harem, the museum kiosk and benches. The main dimensions are true to life; the interior layout and decoration are representative.',
 };
+
+// Sahneye girince çalan karşılama anlatımı
+export const KARSILAMA = {
+  tr: "İshak Paşa Sarayı'na hoş geldin! Ağrı Dağı'na bakan bu tepedeki sarayın taç kapısından gir; avluları, camiyi, hamamı ve harem dairesini birlikte gezelim. Parlayan bilgi tabelalarına yaklaştıkça sana anlatacağım.",
+  en: "Welcome to İshak Paşa Palace! Enter through the grand gate of this palace on a hill facing Mount Ararat, and let's explore the courtyards, the mosque, the bath and the harem together. As you get close to the glowing info signs, I will tell you about them.",
+};

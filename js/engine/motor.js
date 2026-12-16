@@ -14,6 +14,8 @@ import { Arayuz } from './arayuz.js';
 import { Girdi, dokunmatikMi } from './girdi.js';
 import { Oyuncu } from './oyuncu.js';
 import { Tabelalar } from './tabelalar.js';
+import { Anlatici } from './anlatici.js';
+import { say } from '../sayac.js';
 
 function kaliteSec() {
   const p = new URLSearchParams(location.search).get('kalite');
@@ -130,6 +132,11 @@ export async function gezintiBaslat(ayar) {
   girdi.joystickGoster = (...a) => arayuz.joystickGoster(...a);
   const oyuncu = new Oyuncu(rig, kamera);
   const tabelalar = new Tabelalar(sahne, arayuz);
+  // Sesli anlatım (TR/EN): tabelaya yaklaşınca kendiliğinden başlar
+  const anlatici = ayar.ses ? new Anlatici(ayar.ses) : null;
+  if (ayar.ses) say(ayar.ses); // ziyaretçi sayacı (yalnızca yayındaki sitede)
+  tabelalar.anlatici = anlatici;
+  if (anlatici) arayuz.sesDugmesi(anlatici);
   const guncelleyiciler = [];
 
   // Sahnenin kendi yürüme kuralı + tabelalar engel
@@ -137,7 +144,7 @@ export async function gezintiBaslat(ayar) {
   oyuncu.yurume = (x, z, y) => (tabelalar.engelMi(x, z) ? null : sahneYurume(x, z, y));
 
   const ortam = {
-    THREE, sahne, renderer, kamera, rig, oyuncu, arayuz, tabelalar, kalite,
+    THREE, sahne, renderer, kamera, rig, oyuncu, arayuz, tabelalar, anlatici, kalite,
     gunes, gunesYonu, gokIsigi, gokOrtam, icOrtam, pmrem, golgeAlaniAyarla,
     ilerleme: (o, y) => arayuz.ilerleme(o, y),
     tabelaEkle: (tanim) => tabelalar.ekle(tanim),
@@ -213,7 +220,18 @@ export async function gezintiBaslat(ayar) {
   });
 
   // ---- Başlat / duraklat ----
-  arayuz.hazir(() => { girdi.etkin = true; girdi.kilitle(); });
+  let karsilandi = false;
+  arayuz.hazir(() => {
+    girdi.etkin = true; girdi.kilitle();
+    // ilk başlayışta karşılama anlatımı (tıklamayla başladığı için tarayıcı sesi engellemez)
+    if (anlatici && !karsilandi) { karsilandi = true; if (!tabelalar.aktif) anlatici.oynat('karsilama'); }
+  });
+  // L: anlatımı yeniden dinle, M: sesi aç/kapat
+  addEventListener('keydown', (e) => {
+    if (!anlatici || !girdi.etkin) return;
+    if (e.code === 'KeyL') anlatici.oynat(tabelalar.aktif?.tanim.id ?? anlatici.id ?? 'karsilama', true);
+    if (e.code === 'KeyM') anlatici.kapat();
+  });
   // Duraklat: yürüme durur, menü açılır (Devam et / VR / Ana sayfaya dön)
   const durdur = () => {
     if (renderer.xr.isPresenting) return;

@@ -161,7 +161,7 @@ export class Tabelalar {
     if (enYakin !== this.aktif) {
       if (this.aktif?.vr) this.aktif.vr.mesh.visible = false;
       this.aktif = enYakin;
-      if (enYakin) this.arayuz.kartGoster(enYakin.tanim); else this.arayuz.kartGizle();
+      if (enYakin) { this.arayuz.kartGoster(enYakin.tanim); this.anlatici?.oynat(enYakin.tanim.id); } else this.arayuz.kartGizle();
     }
     if (this.aktif && xrAcik) {
       const v = this._vrPanel(this.aktif);

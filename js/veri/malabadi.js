@@ -112,3 +112,9 @@ export const UYARI = {
   tr: 'Bu köprü tamamen kodla kurulmuş bir canlandırmadır. Ana ölçüler kaynaklardan alındı (uzunluk ~150 m, genişlik 7,20 m, açıklık 38,60 m, yükseklik 19 m); süslemeler ve küçük ayrıntılar fotoğraflara bakılarak temsilî yapıldı.',
   en: 'This bridge is a reconstruction built entirely in code. The main dimensions come from sources (length ~150 m, width 7.20 m, span 38.60 m, height 19 m); decoration and small details are representative, based on photographs.',
 };
+
+// Sahneye girince çalan karşılama anlatımı
+export const KARSILAMA = {
+  tr: "Malabadi Köprüsü'ne hoş geldin! Batman Çayı'nın üzerinde, yaklaşık dokuz yüz yıldır ayakta duran bu taş köprüyü birlikte keşfedelim. Köprüye doğru yürü; parlayan bilgi tabelalarına yaklaştıkça sana köprünün hikâyesini anlatacağım.",
+  en: "Welcome to the Malabadi Bridge! Let's explore this stone bridge that has stood over the Batman River for almost nine hundred years. Walk towards the bridge; as you get close to the glowing info signs, I will tell you its story.",
+};

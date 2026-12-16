@@ -100,6 +100,7 @@ const kayaliktaMi = (x, z) => { const k = kivrim(z) - x; return k > 13.5 && k < 
 
 gezintiBaslat({
   ad: { tr: 'Malabadi Köprüsü', en: 'Malabadi Bridge' },
+  ses: 'malabadi',
   gunes: { yukseklik: 38, yon: 205 },
   gunesGucu: 3.2,
   yarimKure: 0.7,

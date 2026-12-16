@@ -21,6 +21,10 @@ export class Arayuz {
           <span data-tr="Ana sayfaya dön" data-en="Back to home">Ana sayfaya dön</span>
         </a>
         <div class="hud-yer"><span data-tr="${ad.tr}" data-en="${ad.en}">${ad.tr}</span></div>
+        <button type="button" class="dugme ses-dugme" hidden aria-pressed="true" data-tr-title="Sesli anlatım (M)" data-en-title="Audio narration (M)" title="Sesli anlatım">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="hoparlor" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="dalga" d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4M18 6.4a8 8 0 0 1 0 11.2"/><path class="carpi" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          <span class="ses-cubuk" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
         <div class="dil-secici" role="group" aria-label="Dil / Language">
           <button type="button" data-dil="tr">TR</button>
           <button type="button" data-dil="en">EN</button>
@@ -33,6 +37,7 @@ export class Arayuz {
         <div class="kart-ust"><span class="kart-simge" aria-hidden="true">i</span><h2 class="kart-baslik"></h2></div>
         <p class="kart-metin"></p>
         <div class="kart-steam"><strong>STEAM</strong><p></p></div>
+        <button type="button" class="kart-dinle" hidden><span aria-hidden="true">🔊</span> <span data-tr="Dinle (L)" data-en="Listen (L)">Dinle (L)</span></button>
       </aside>
       <canvas class="mini-harita" width="200" height="200" aria-label="Mini harita"></canvas>
       <div class="joystick" aria-hidden="true">
@@ -67,6 +72,7 @@ export class Arayuz {
             <div><kbd>Shift</kbd> <span data-tr="koş" data-en="run">koş</span></div>
             <div><span class="fare" aria-hidden="true"></span> <span data-tr="fare ile etrafına bak" data-en="look around with the mouse">fare ile etrafına bak</span></div>
             <div><kbd>Esc</kbd> <span data-tr="duraklat / imleci serbest bırak" data-en="pause / release the cursor">duraklat / imleci serbest bırak</span></div>
+            <div class="ses-satir"><kbd>L</kbd> <span data-tr="anlatımı yeniden dinle" data-en="replay the narration">anlatımı yeniden dinle</span> · <kbd>M</kbd> <span data-tr="sesi aç / kapat" data-en="sound on / off">sesi aç / kapat</span></div>
           </div>
           <div class="kontrol-listesi dokunmatik">
             <div><span class="ikon-joy" aria-hidden="true"></span> <span data-tr="Sol alttaki daireyle yürü" data-en="Walk with the circle at the bottom left">Sol alttaki daireyle yürü</span></div>
@@ -158,7 +164,25 @@ export class Arayuz {
     this.duraklatIste = menu;
   }
 
+  // Sağ üstteki hoparlör düğmesi: anlatımı açar/kapatır, konuşurken çubuklar hareket eder
+  sesDugmesi(anlatici) {
+    this.anlatici = anlatici;
+    const b = this.$('.ses-dugme');
+    b.hidden = false;
+    b.onclick = () => anlatici.kapat();
+    const guncelle = () => {
+      b.setAttribute('aria-pressed', String(!anlatici.kapali));
+      b.classList.toggle('kapali', anlatici.kapali);
+      b.classList.toggle('konusuyor', anlatici.caliyor);
+    };
+    anlatici.degisince(guncelle); guncelle();
+    const d = this.$('.kart-dinle');
+    d.hidden = false;
+    d.onclick = () => { if (this.sonKart) anlatici.oynat(this.sonKart.id, true); };
+  }
+
   kartGoster(tanim) {
+    this.sonKart = tanim;
     this.$('.kart-baslik').textContent = t(tanim.baslik);
     this.$('.kart-metin').innerHTML = vurgula(t(tanim.metin));
     const st = this.$('.kart-steam');

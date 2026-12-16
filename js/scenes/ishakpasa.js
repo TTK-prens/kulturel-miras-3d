@@ -38,6 +38,7 @@ function araziY(x, z) {
 
 gezintiBaslat({
   ad: { tr: 'İshak Paşa Sarayı', en: 'İshak Paşa Palace' },
+  ses: 'ishakpasa',
   gunes: { yukseklik: 40, yon: 220 },
   gunesGucu: 3.1,
   yarimKure: 0.75,
