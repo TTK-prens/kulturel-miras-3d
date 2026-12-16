@@ -232,7 +232,53 @@ export class Arayuz {
     b.hidden = false;
     b.onclick = fn;
     this.$('.vr-perde').onclick = fn;
+    addEventListener('keydown', (e) => { if (e.code === 'Escape') this.vrPanelKapat(); });
   }
+
+  // "VR'a nasıl bağlanılır" paneli: adımlar + en altta gözlük durumu
+  vrPanelAc(durumFn, baslatFn) {
+    let p = this.$('.vr-yardim');
+    if (!p) {
+      p = el('div', 'perde vr-yardim');
+      p.innerHTML = `
+        <div class="perde-kutu vr-kutu" role="dialog" aria-modal="true" aria-labelledby="vr-baslik">
+          <h2 id="vr-baslik"><span aria-hidden="true">🥽</span> <span data-tr="VR gözlüğe nasıl bağlanılır?" data-en="How to connect a VR headset">VR gözlüğe nasıl bağlanılır?</span></h2>
+          <ol class="vr-adimlar">
+            <li><b data-tr="Meta Quest (en kolayı)" data-en="Meta Quest (easiest)">Meta Quest (en kolayı)</b>
+              <span data-tr="Gözlüğü tak, Meta Quest Tarayıcısı'nı (Browser) aç, adres çubuğuna ttk-prens.github.io/kulturel-miras-3d yaz. Bir yapı seç ve &quot;VR gözlükle gez&quot; düğmesine bas." data-en="Put on the headset, open the Meta Quest Browser and type ttk-prens.github.io/kulturel-miras-3d. Pick a building and press &quot;Enter VR&quot;.">Gözlüğü tak, Meta Quest Tarayıcısı'nı aç.</span></li>
+            <li><b data-tr="Bilgisayara bağlı gözlük" data-en="Headset connected to a computer">Bilgisayara bağlı gözlük</b>
+              <span data-tr="Quest'i kabloyla (Quest Link) ya da kablosuz (Air Link) bilgisayara bağla, veya SteamVR / Windows Mixed Reality'yi aç. Siteyi bilgisayarda Chrome ya da Edge ile aç ve &quot;VR gözlükle gez&quot;e bas." data-en="Connect the Quest by cable (Quest Link) or wirelessly (Air Link), or start SteamVR / Windows Mixed Reality. Open the site in Chrome or Edge on the computer and press &quot;Enter VR&quot;.">Quest Link / Air Link, SteamVR ya da Windows Mixed Reality.</span></li>
+            <li><b data-tr="Telefon" data-en="Phone">Telefon</b>
+              <span data-tr="Telefon tarayıcılarının çoğu VR modunu desteklemez; telefonda normal gezinti (yön çubuğu) kullanılır." data-en="Most phone browsers do not support VR mode; on a phone use the normal tour (joystick).">Telefonda normal gezinti kullanılır.</span></li>
+          </ol>
+          <p class="vr-kontrol" data-tr="VR'da: sol kol çubuğuyla yürü, sağ kol çubuğuyla dön. Tabelalara yaklaşınca bilgi paneli ve sesli anlatım açılır." data-en="In VR: walk with the left thumbstick, turn with the right one. Info panels and narration open when you walk up to the signs.">VR'da: sol kol çubuğuyla yürü, sağ kol çubuğuyla dön.</p>
+          <div class="vr-durum" role="status"></div>
+          <div class="perde-dugmeler">
+            <button type="button" class="dugme buyuk vr-baslat" hidden><span data-tr="VR'ı başlat" data-en="Start VR">VR'ı başlat</span></button>
+            <button type="button" class="dugme vr-kapat"><span data-tr="Kapat" data-en="Close">Kapat</span></button>
+          </div>
+        </div>`;
+      this.kok.appendChild(p);
+      p.querySelector('.vr-kapat').onclick = () => this.vrPanelKapat();
+      onLangChange(() => { if (this._vrDurum) this.vrPanelDurum(this._vrDurum); });
+    }
+    applyLang(p);
+    p.hidden = false;
+    p.querySelector('.vr-baslat').onclick = baslatFn;
+    this.vrPanelDurum({ bekliyor: true, yazi: { tr: 'VR gözlük aranıyor…', en: 'Looking for a VR headset…' } });
+    Promise.resolve(durumFn()).then((d) => this.vrPanelDurum(d));
+  }
+
+  vrPanelDurum(d) {
+    const p = this.$('.vr-yardim'); if (!p) return;
+    this._vrDurum = d;
+    const k = p.querySelector('.vr-durum');
+    k.className = 'vr-durum ' + (d.bekliyor ? 'bekliyor' : d.tamam ? 'bulundu' : 'yok');
+    k.textContent = (d.bekliyor ? '⏳ ' : d.tamam ? '✅ ' : '⚠️ ') + t(d.yazi);
+    p.querySelector('.vr-baslat').hidden = !d.tamam;
+  }
+
+  vrPanelKapat() { const p = this.$('.vr-yardim'); if (p) p.hidden = true; }
 
   vrMesaj(yazi) {
     const p = this.$('.vr-mesaj');

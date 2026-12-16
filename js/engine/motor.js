@@ -191,23 +191,20 @@ export async function gezintiBaslat(ayar) {
   // Düğme her zaman görünür; çalışmazsa nedenini Türkçe/İngilizce açıklar.
   let vrDestek = null;
   if (navigator.xr?.isSessionSupported) navigator.xr.isSessionSupported('immersive-vr').then((v) => { vrDestek = v; }).catch(() => { vrDestek = false; });
-  arayuz.vrHazir(async () => {
-    if (!window.isSecureContext) {
-      arayuz.vrMesaj({ tr: 'VR için sayfa güvenli adresten açılmalı: bilgisayarda http://localhost, gözlükte https:// ile başlayan bir adres (ör. GitHub Pages). Bilgisayarın yerel IP adresiyle (http://192.168...) açınca tarayıcı VR’ı kapatır.', en: 'VR needs a secure address: http://localhost on the computer, or an https:// address on the headset (e.g. GitHub Pages). Browsers disable VR on plain http://192.168... addresses.' });
-      return;
-    }
-    if (!navigator.xr) {
-      arayuz.vrMesaj({ tr: 'Bu tarayıcı WebXR (VR) desteklemiyor. Meta Quest Tarayıcısı ya da VR gözlük bağlıyken Chrome/Edge kullanın.', en: 'This browser does not support WebXR (VR). Use the Meta Quest Browser, or Chrome/Edge with a connected headset.' });
-      return;
-    }
-    if (vrDestek === false) {
-      arayuz.vrMesaj({ tr: 'VR gözlük bulunamadı. Gözlüğün bağlı ve açık olduğundan emin olun (Quest Link / SteamVR / Windows Mixed Reality) ya da siteyi gözlüğün kendi tarayıcısında açın.', en: 'No VR headset found. Make sure it is connected and on (Quest Link / SteamVR / Windows Mixed Reality), or open the site in the headset’s own browser.' });
-      return;
-    }
+  // VR düğmesi: önce "VR'a nasıl bağlanılır" adımlarını gösterir; en altta gözlüğün bulunup bulunmadığı yazar.
+  const vrDurum = async () => {
+    if (!window.isSecureContext) return { tamam: false, yazi: { tr: 'VR gözlük görünmüyor: sayfa güvenli adresten açılmamış. Siteyi https:// ile başlayan adresten (GitHub Pages) ya da bilgisayarda http://localhost ile açın.', en: 'No VR headset detected: the page is not on a secure address. Open the site from its https:// address (GitHub Pages) or from http://localhost on the computer.' } };
+    if (!navigator.xr) return { tamam: false, yazi: { tr: 'VR gözlük görünmüyor: bu tarayıcı VR (WebXR) desteklemiyor. Gözlüğün kendi tarayıcısını (Meta Quest Tarayıcısı) ya da gözlük bağlıyken Chrome / Edge kullanın.', en: 'No VR headset detected: this browser does not support VR (WebXR). Use the headset’s own browser (Meta Quest Browser) or Chrome / Edge with the headset connected.' } };
+    if (vrDestek == null) { try { vrDestek = await navigator.xr.isSessionSupported('immersive-vr'); } catch (e) { vrDestek = false; } }
+    if (!vrDestek) return { tamam: false, yazi: { tr: 'VR gözlük görünmüyor. Gözlük açık ve bağlı mı? Yukarıdaki adımlardan birini uygulayıp "VR gözlükle gez" düğmesine yeniden basın.', en: 'No VR headset detected. Is the headset on and connected? Follow one of the steps above and press "Enter VR" again.' } };
+    return { tamam: true, yazi: { tr: 'VR gözlük bulundu! Gözlüğü takıp aşağıdaki düğmeye basın.', en: 'VR headset found! Put on the headset and press the button below.' } };
+  };
+  const vrBaslat = async () => {
     girdi.kilidiAc();
     try {
       const oturum = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking'] });
       await renderer.xr.setSession(oturum);
+      arayuz.vrPanelKapat();
       girdi.etkin = true;
       arayuz.duraklat(false);
       arayuz.gezintide(false);           // VR'da ekran düğmeleri gerekmez
@@ -215,8 +212,13 @@ export async function gezintiBaslat(ayar) {
       oturum.addEventListener('end', () => { kamera.position.set(0, oyuncu.goz, 0); });
     } catch (e) {
       console.warn(e);
-      arayuz.vrMesaj({ tr: 'VR başlatılamadı (' + (e.name || 'hata') + '). Gözlüğü takıp tekrar deneyin.', en: 'Could not start VR (' + (e.name || 'error') + '). Put on the headset and try again.' });
+      arayuz.vrPanelDurum({ tamam: false, yazi: { tr: 'VR başlatılamadı (' + (e.name || 'hata') + '). Gözlüğü takıp tekrar deneyin.', en: 'Could not start VR (' + (e.name || 'error') + '). Put on the headset and try again.' } });
     }
+  };
+  arayuz.vrHazir(() => {
+    if (renderer.xr.isPresenting) return;
+    girdi.kilidiAc();
+    arayuz.vrPanelAc(vrDurum, vrBaslat);
   });
 
   // ---- Başlat / duraklat ----
